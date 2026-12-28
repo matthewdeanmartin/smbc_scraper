@@ -1,7 +1,7 @@
 """The best transcript of each comic, across runs.
 
 Runs are never edited. ``best.json`` ranks them instead: a comic comes from the last
-listed run that has it, so a better run improves the site without touching older ones.
+listed run that has it, so a better run improves the dataset without touching older ones.
 """
 
 from __future__ import annotations

@@ -2333,7 +2333,6 @@ source = { editable = "." }
 dependencies = [
     { name = "hishel", extra = ["httpx2"] },
     { name = "httpx2" },
-    { name = "jinja2" },
     { name = "loguru" },
     { name = "openpyxl" },
     { name = "pandas" },
@@ -2397,7 +2396,6 @@ dev = [
 requires-dist = [
     { name = "hishel", extras = ["httpx2"], specifier = ">=1.4,<2" },
     { name = "httpx2", specifier = ">=2.0,<3" },
-    { name = "jinja2", specifier = ">=3.1.6" },
     { name = "loguru", specifier = ">=0.7.2" },
     { name = "mypy", marker = "extra == 'dev'" },
     { name = "openpyxl", specifier = ">=3.1.5" },

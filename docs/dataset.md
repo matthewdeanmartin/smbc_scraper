@@ -61,8 +61,9 @@ given to different characters, `unmatched` found in only one. This is the label 
 ## The best transcript
 
 `best.json` lists runs from least to most trusted. Each comic comes from the last run
-that has it, and the site and `--run best` both use it. To improve comics, start a new
-run and add it to the end of the list. Nothing older changes.
+that has it. To improve `--run best`, start a new run and add it to the end of the list.
+Nothing older changes. The [website](https://github.com/matthewdeanmartin/smbc_for_the_blind)
+keeps a separate snapshot of the transcripts and ranking.
 
 `make transcribe RUN=2027 MAX_COST=1` transcribes comics that no listed run has.
 

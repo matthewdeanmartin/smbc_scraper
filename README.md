@@ -17,8 +17,9 @@ The CLI entrypoint is `uv run smbc-scrape`.
   `uv run smbc-scrape sync`
 - Turn the images into scripts, descriptions and joke explanations:
   `uv run smbc-scrape transcribe --max-cost 5`
-- Build and browse the accessible site: `make web-serve`. See
-  [GitHub Pages](docs/website.md#publishing) to build from the bundled transcripts.
+
+The accessible website and its GitHub Pages workflow now live in
+[SMBC for the Blind](https://github.com/matthewdeanmartin/smbc_for_the_blind).
 
 See the docs for the full workflow:
 

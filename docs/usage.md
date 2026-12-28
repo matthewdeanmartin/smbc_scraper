@@ -17,11 +17,13 @@ All subcommands share these options, given before the subcommand:
 ```bash
 make sync                    # new pages, images and bonus panels
 make transcribe MAX_COST=1   # new transcripts, for at most about a dollar
-make web-serve               # look at the site on http://localhost:8080
 ```
 
 Every step only does what is missing, so all of them are safe to repeat or
 interrupt.
+
+The [SMBC for the Blind repository](https://github.com/matthewdeanmartin/smbc_for_the_blind)
+builds and publishes the accessible website from a snapshot of these exports.
 
 ## Command reference
 

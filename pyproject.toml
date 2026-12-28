@@ -14,7 +14,6 @@ dependencies = [
     "tenacity>=8.4.1",
     "pandas>=2.2.2",
     "openpyxl>=3.1.5",
-    "jinja2>=3.1.6",
     "hishel[httpx2]>=1.4,<2",       # Async-compatible HTTP caching
     "loguru>=0.7.2",        # A nice logging library
     "python-dotenv>=1.2.2",
