@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the joke · SMBC by the numbers</title>
+<meta name="description" content="Explore comic timing, last words, bonus panels and recycled titles in Saturday Morning Breakfast Cereal.">
+<link rel="icon" href="beat.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="inside.css">
+<script src="inside.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the charts</a>
+<header>
+  <a class="back" href="./">← SMBC by the numbers</a>
+  <div class="hero">
+    <div>
+      <h1>Inside the joke</h1>
+      <p class="lede">What happens between the setup and the last word? Four experiments with the comics of <a href="https://www.smbc-comics.com">Saturday Morning Breakfast Cereal</a>.</p>
+    </div>
+    <img src="beat.svg" alt="One character asks a question. A silent panel passes. The other character exclaims!" width="432" height="160">
+  </div>
+  <nav aria-label="Experiments">
+    <a href="#timing">Panel timing</a><a href="#dialogue">Last words</a><a href="#clues">Bonus clues</a><a href="#titles">Repeat titles</a><a href="#methods">Data &amp; methods</a>
+  </nav>
+</header>
+<main id="main">
+<noscript><p class="note">Enable JavaScript for the experiments or <a href="#methods">download the data</a>.</p></noscript>
+<p id="failed" class="note" hidden>Couldn’t load the chart data. Try reloading this page.</p>
+<section id="timing">
+  <div class="kicker">01 / Panel timing</div>
+  <h2>That pause before the punchline</h2>
+  <p>In strips with four to eight panels, the second-to-last panel is the most likely to go quiet. Follow the second column from the right, then try question marks or signs.</p>
+  <figure>
+    <div class="switches" id="metrics" role="group" aria-label="What to count"></div>
+    <p class="sub" id="definition"></p>
+    <div class="panel-layout">
+      <div>
+        <div class="direction"><span>Strip length</span><span>Reading order →</span></div>
+        <div id="grid" role="group" aria-label="Panel positions by strip length"></div>
+      </div>
+      <div class="readout" id="position" aria-live="polite"></div>
+    </div>
+    <figcaption>Choose a panel for exact counts, a comparison with shuffled panels and links to examples. Deeper blues mean higher percentages within each chart. Yellow marks your selection. Each row ends at the final panel. Bonus panels are separate.</figcaption>
+  </figure>
+</section>
+<section id="dialogue">
+  <div class="kicker">02 / Last words</div>
+  <h2>God gets the last word</h2>
+  <p id="cast-lede"></p>
+  <figure>
+    <div class="split-head">
+      <h3>Who speaks first and who speaks last?</h3>
+      <div class="legend"><span><i class="k dot s1"></i>First</span><span><i class="k dot s2"></i>Last</span></div>
+    </div>
+    <div id="cast-rows"></div>
+    <button type="button" id="more" aria-expanded="false" aria-controls="cast-rows">Show all speakers</button>
+    <figcaption>Each row counts only main strips with exactly two distinct speaker labels and at least one spoken line from this label. The same speaker can open and close. Only labels in at least 50 such strips appear. A “Child” in one strip may be someone else in the next.</figcaption>
+    <details><summary>See counts and paired 95% intervals</summary>
+      <div class="scroll" tabindex="0"><table>
+        <thead><tr><th>Label</th><th>Strips</th><th>First</th><th>Last</th><th>Both</th><th>Last minus first (points)</th><th>95% interval</th></tr></thead>
+        <tbody id="cast-table"></tbody>
+      </table></div>
+    </details>
+  </figure>
+</section>
+<section id="clues">
+  <div class="kicker">03 / Bonus clues</div>
+  <h2>Which extra gives the comic away?</h2>
+  <p>SMBC hides a second joke behind the red button and another in the text that appears on hover. Given just one of those clues, can a computer pick the right strip from a whole year of comics?</p>
+  <figure>
+    <div class="split-head">
+      <h3>Correct matches by word overlap</h3>
+      <label>Year <select id="clue-year"></select></label>
+    </div>
+    <div id="scores" aria-live="polite"></div>
+    <p id="clue-result"></p>
+    <div class="outcomes" id="outcomes"></div>
+    <figcaption>We match each clue to the main strip with the most similar vocabulary. Rare words carry more weight. Ties count as misses. A visual callback can easily fool this test. The links show the most recent examples in each group.</figcaption>
+  </figure>
+</section>
+<section id="titles">
+  <div class="kicker">04 / Repeat titles</div>
+  <h2>Haven’t I read this one?</h2>
+  <p id="title-lede"></p>
+  <figure>
+    <div class="title-controls">
+      <div><label for="family">Pick a returning title</label><select id="family"></select></div>
+      <div class="switches" id="favorites" role="group" aria-label="Frequent titles"></div>
+    </div>
+    <div id="timeline" aria-live="polite"></div>
+    <figcaption>Open any date to read the strip. Topics come from the <a href="./#map">comic map</a>, which groups similar joke explanations. Date-only titles don’t count. The comparison above excludes pairs with an unclassified strip.</figcaption>
+  </figure>
+</section>
+<section id="methods">
+  <div class="kicker">Behind the numbers</div>
+  <h2>Data &amp; methods</h2>
+  <p>These experiments use machine transcripts through <span id="through"></span>. Models sometimes miss lettering, split panels differently or mix up speakers. The ranges below don’t capture transcription errors.</p>
+  <p class="note"><b>Does the transcription model matter?</b> In a December 2026 check, using one model throughout changed the wordless rate for panel six of seven from 24.8% to 25.1%. God still closed 76% of his two-speaker conversations. The hover advantage shifted from 3.2 to 3.1 percentage points. The two runs shared most transcripts.</p>
+  <ul>
+    <li><b>Panel timing.</b> Each panel counts once per feature. For each strip length, we draw one random position in each strip, 5,000 times. The middle 95% shows how much a single column might vary if order didn’t matter. These are exploratory comparisons across many cells.</li>
+    <li><b>Last words.</b> We use spoken dialogue in reading order and exclude strips with an unnamed speaker. Thoughts, captions and bonus panels don’t count.</li>
+    <li><b>Bonus clues.</b> Starting in 2015, we include only comics with text in all three places. We fit TF-IDF on the eligible main strips, drop common English words and rank same-year candidates by cosine similarity. The random baseline gives each candidate equal odds.</li>
+    <li><b>Paired intervals.</b> For speakers and clues we resample whole comics with replacement 5,000 times and report the middle 95% of differences. These describe sensitivity to the mix of comics.</li>
+    <li><b>Repeat titles.</b> Each pair of comics with the exact same title gets one vote. Longer series contribute more pairs. For each pair we calculate how often two random, classified comics with non-date titles from those same years would share a topic, excluding self-pairs.</li>
+  </ul>
+  <p>Download <a href="tables/inside.json" download>the results</a> and <a href="tables/comics.json" download>the comic index</a>. Example and family numbers are zero-based positions in the index. <a href="./#data">Explore the full dataset →</a></p>
+</section>
+</main>
+<footer><p><a href="./">← SMBC by the numbers</a> · SMBC is copyright <a href="https://www.smbc-comics.com">Zach Weinersmith</a>. This is a fan project.</p></footer>
+</body>
+</html>

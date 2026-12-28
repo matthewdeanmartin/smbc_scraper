@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 from loguru import logger
 
+from smbc_scraper import inside
 from smbc_scraper.core.files import write_bytes_atomic
 
 FIRST_YEAR = 2005  # Only 132 comics before this
@@ -339,6 +340,16 @@ def records(tables: Tables) -> list[dict[str, Any]]:
     return out
 
 
+def inside_story(tables: Tables, topics: list[str]) -> dict[str, Any]:
+    main = tables.lines[tables.lines.part == "main"]
+    return {
+        "panels": inside.panel_positions(tables.features, main),
+        "speakers": inside.speakers(main),
+        "extras": inside.match_extras(tables.comics, tables.lines),
+        "titles": inside.repeated_titles(tables.comics, topics, OTHER),
+    }
+
+
 def build(tables: Tables, output: Path) -> None:
     from sklearn.feature_extraction.text import CountVectorizer
 
@@ -420,6 +431,7 @@ def build(tables: Tables, output: Path) -> None:
     dump("summary.json", summary)
     dump("words.json", words)
     dump("comics.json", points)
+    dump("inside.json", inside_story(tables, placed["topic"]))
     table("comics.csv", public_table(tables, placed["topic"]))
     table(
         "word_counts.csv",

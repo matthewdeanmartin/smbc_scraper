@@ -19,6 +19,9 @@ a{color:var(--link)}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--surface);padding:8px}
 nav{display:flex;flex-wrap:wrap;gap:4px 20px;border-block:1px solid var(--axis);padding:8px 0}
 nav a{text-decoration:none;font-weight:600;padding:4px 0}nav a:hover{text-decoration:underline}
+.feature{display:flex;align-items:center;gap:24px;margin-top:24px;padding:18px 24px;background:var(--surface);border:1px solid var(--axis);border-radius:8px}
+.feature strong{font-size:1.25rem}.feature p{margin:2px 0 0;max-width:640px}
+@media(max-width:650px){.feature{display:block;padding:14px 18px}.feature img{width:160px;height:auto}}
 figure{margin:18px 0;background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:18px;min-width:0}
 figcaption,.cap,.sub{color:var(--ink2);font-size:.88rem;margin:10px 0 0}
 .sub{margin:0 0 8px}

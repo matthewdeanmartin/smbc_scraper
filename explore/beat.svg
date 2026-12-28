@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 160" fill="#fff" stroke="#161925" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#437dda" stroke="none"/>
+    </pattern>
+    <g id="pair">
+      <path d="M6 149V96Q6 80 27 80Q52 80 57 107L62 149Z" fill="#ffdb55"/>
+      <path d="M84 149V107Q84 89 107 89Q130 89 130 115V149Z" fill="#6fa9ff"/>
+      <path d="M34 98v5m10-5v5m47 4v5m9-5v5" stroke-width="4"/>
+      <path d="M38 114h7m47 7h8"/>
+    </g>
+    <g id="panel">
+      <path d="M6 9h124v140H6z"/>
+      <use href="#pair"/>
+    </g>
+    <path id="speech" d="M32 62Q12 58 15 37Q18 16 47 18Q78 19 79 38Q80 57 50 62L38 73L40 62Z"/>
+  </defs>
+  <use href="#panel"/>
+  <use href="#speech"/>
+  <path d="M39 34q0-9 10-7q11 3 3 11l-6 5v2m0 7v.2" stroke-width="5" fill="none"/>
+  <g transform="translate(148)">
+    <path d="M6 9h124v140H6z" fill="#dceaff"/>
+    <path d="M6 9h124v140H6z" fill="url(#dots)"/>
+    <use href="#pair"/>
+  </g>
+  <g transform="translate(296)">
+    <use href="#panel"/>
+    <path d="M98 77L88 60L66 64L73 49L53 39L73 34L67 18L86 25L97 13L103 29L124 24L115 41L125 54L103 56Z" fill="#ffdb55"/>
+    <path d="M95 30l-3 12m-1 8v.2" stroke-width="6"/>
+    <path d="M19 74l-4-10m11 10l3-10M84 82l-7-7M111 80l6-11"/>
+    <circle cx="41" cy="115" r="5" fill="#161925"/>
+  </g>
+</svg>

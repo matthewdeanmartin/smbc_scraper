@@ -19,12 +19,21 @@
   <h1>SMBC by the numbers</h1>
   <p class="lede"><a href="https://www.smbc-comics.com">Saturday Morning Breakfast Cereal</a> is Zach Weinersmith’s daily comic about science, God, sex and despair. Computers read all <b data-n="comics">8,018</b> of them, so we could count things.</p>
   <nav aria-label="Sections">
+    <a href="inside.html">Inside the joke ↗</a>
     <a href="#topics">Topics</a><a href="#shape">Shape</a><a href="#words">Words</a><a href="#cast">Cast</a><a href="#explorer">Word explorer</a><a href="#map">Comic map</a><a href="#data">Get the data</a>
   </nav>
 </header>
 <main id="main">
 <noscript><p class="note">The charts need JavaScript. The <a href="#data">data files</a> do not.</p></noscript>
 <p id="failed" class="note" hidden>The chart data did not load. Try reloading the page.</p>
+
+<aside class="feature">
+  <img src="beat.svg" alt="" width="216" height="80">
+  <div>
+    <a href="inside.html"><strong>Inside the joke →</strong></a>
+    <p>Where does the comic pause? Who gets the last word? Explore the timing of a joke, the clues in bonus panels and the titles that keep coming back.</p>
+  </div>
+</aside>
 
 <section id="every-day" class="wide">
   <h2>Every day, more or less</h2>
@@ -118,6 +127,7 @@
   <table class="files">
     <thead><tr><th>File</th><th>What is in it</th></tr></thead>
     <tbody>
+      <tr><td><a href="tables/inside.json" download>inside.json</a></td><td>Panel timing, dialogue, bonus clues and repeat titles from <a href="inside.html">Inside the joke</a>. Example numbers index <a href="tables/comics.json" download>comics.json</a>, starting at zero.</td></tr>
       <tr><td><a href="tables/comics.csv" download>comics.csv</a></td><td>One row per comic: date, title, link, topic, panels, characters, words, image size and color</td></tr>
       <tr><td><a href="tables/word_counts.csv" download>word_counts.csv</a></td><td>How many comics used each word or phrase, by year</td></tr>
       <tr><td><a href="tables/summary.json" download>summary.json</a></td><td>The numbers behind the charts, with 95% ranges</td></tr>
