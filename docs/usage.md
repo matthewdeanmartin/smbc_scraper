@@ -15,12 +15,17 @@ All subcommands share these options, given before the subcommand:
 ## Normal workflow
 
 ```bash
-make sync                    # new pages, images and bonus panels
-make transcribe MAX_COST=1   # new transcripts, for at most about a dollar
+make sync                             # New pages, images and bonus panels
+make transcribe RUN=2027 MAX_COST=1   # New transcripts, for at most about a dollar
+make dataset                          # Flat tables of the best transcripts
+make explore                          # Tables for the public charts
 ```
 
-Every step only does what is missing, so all of them are safe to repeat or
-interrupt.
+`RUN` names the set of results, and must be added to `best.json` before `make dataset`
+will use it. See [Dataset](dataset.md#the-best-transcript).
+
+`sync` and `transcribe` only do what is missing, so they are safe to repeat or interrupt.
+The other two rebuild their files from scratch.
 
 The [SMBC for the Blind repository](https://github.com/matthewdeanmartin/smbc_for_the_blind)
 builds and publishes the accessible website from a snapshot of these exports.
@@ -49,6 +54,15 @@ puts the latest comic's title on every page and never says where the archive end
 
 See [Transcription](transcription.md).
 
+### `dataset`
+
+Exports a run, or the best transcript of each comic, as CSV and Parquet tables in
+`out/datasets/`. See [Dataset](dataset.md).
+
+```bash
+uv run smbc-scrape dataset --run best
+```
+
 ### `wiki`
 
 Scrape transcript-oriented data from the `smbc-wiki.com` MediaWiki API.
@@ -74,7 +88,10 @@ This command expects at least one of these to exist in `out/`:
 - `smbc_ground_truth.csv`
 - `smbc_wiki.csv`
 
-## One direct-run helper
+## Not in the CLI
+
+`make explore` runs `smbc_scraper/explore.py`, which writes the tables for the
+[data explorer](explore.md).
 
 `smbc_scraper/sources/that_github_repo.py` is not wired into the CLI. It is a
 separate helper for parsing markdown content from another SMBC-related dataset.

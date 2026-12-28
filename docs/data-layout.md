@@ -2,9 +2,9 @@
 
 ## Directory structure
 
-The scraper uses three top-level working directories by default:
+The scraper uses three working directories by default. None of them is in git:
 
-- `out\` for exports and transcripts
+- `out\` for exports, transcripts and datasets
 - `data\` for raw HTML and images
 - `.cache\` for cached HTTP responses
 
@@ -14,7 +14,7 @@ Most scrapers write a common `ComicRow` export using:
 
 - CSV
 - XLSX
-- Parquet when `pyarrow` is installed
+- Parquet
 
 Typical files:
 
@@ -59,6 +59,12 @@ Most exports share the `ComicRow` columns below.
 
 Rows are sorted chronologically when possible, then by slug and URL, to keep
 exports stable across reruns.
+
+## Datasets and charts
+
+- `out\datasets\<run>\` has the flat tables described in [Dataset](dataset.md)
+- `explore\tables\` has the public tables behind the [data explorer](explore.md), and is
+  in git
 
 ## Transcripts
 
