@@ -95,7 +95,7 @@ plugins = ["pydantic.mypy"]
 pretty = true
 
 [[tool.mypy.overrides]]
-module = ["pandas", "pandas.*", "yaml"]
+module = ["pandas", "pandas.*", "sklearn.*", "yaml"]
 ignore_missing_imports = true
 
 

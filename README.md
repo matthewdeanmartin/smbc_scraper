@@ -5,6 +5,10 @@ creative side projects.
 
 You here for the data? See the [`gold_data`](gold_data) folder.
 
+Want charts? [SMBC by the numbers](https://matthewdeanmartin.github.io/smbc_scraper/) has
+a word explorer, a map of every comic and tables to download. It lives in
+[`explore`](explore); see [`docs/explore.md`](docs/explore.md).
+
 ## Install
 
 Clone the repo and run `uv sync`. This is a repo-first tool, not a PyPI package.

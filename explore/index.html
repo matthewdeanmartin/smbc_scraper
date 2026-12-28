@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMBC by the numbers: every comic since 2002, counted</title>
+<meta name="description" content="Charts, a word explorer and a map of every Saturday Morning Breakfast Cereal comic, with free data to download.">
+<meta property="og:title" content="SMBC by the numbers">
+<meta property="og:description" content="Charts, a word explorer and a map of every Saturday Morning Breakfast Cereal comic since 2002.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://matthewdeanmartin.github.io/smbc_scraper/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14V8h3v6zm4.500 0V2h3v12zM11 14V5h3v9z' fill='%23257de0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the charts</a>
+<header>
+  <h1>SMBC by the numbers</h1>
+  <p class="lede"><a href="https://www.smbc-comics.com">Saturday Morning Breakfast Cereal</a> is Zach Weinersmith’s daily comic about science, God, sex and despair. Computers read all <b data-n="comics">8,018</b> of them, so we could count things.</p>
+  <nav aria-label="Sections">
+    <a href="#topics">Topics</a><a href="#shape">Shape</a><a href="#words">Words</a><a href="#cast">Cast</a><a href="#explorer">Word explorer</a><a href="#map">Comic map</a><a href="#data">Get the data</a>
+  </nav>
+</header>
+<main id="main">
+<noscript><p class="note">The charts need JavaScript. The <a href="#data">data files</a> do not.</p></noscript>
+<p id="failed" class="note" hidden>The chart data did not load. Try reloading the page.</p>
+
+<section id="every-day" class="wide">
+  <h2>Every day, more or less</h2>
+  <p>Each row is a year and each mark is a day with a comic. The longest run without a gap is <b id="streak"></b>.</p>
+  <figure>
+    <div class="legend"><span><i class="k s1"></i>One comic</span><span><i class="k s2"></i>Two or more</span></div>
+    <div id="calendar" class="plot"></div>
+    <figcaption>Dates come from the comic’s website. Some gaps are not days off: 13 comics are all dated March 5, 2025, right after 12 empty days.</figcaption>
+  </figure>
+</section>
+
+<section id="topics">
+  <h2>God and the robots moved in</h2>
+  <p>In <span data-n="late.0"></span>–<span data-n="late.1"></span>, <b><span data-n="themes.Robots and AI.late.pct"></span>%</b> of comics mention robots or AI, up from <b><span data-n="themes.Robots and AI.early.pct"></span>%</b> in <span data-n="early.0"></span>–<span data-n="early.1"></span>. God went from <b><span data-n="themes.God.early.pct"></span>%</b> to <b><span data-n="themes.God.late.pct"></span>%</b>, and that is without counting “oh my God”.</p>
+  <figure>
+    <h3>Share of each year’s comics that mention them</h3>
+    <div id="god-ai" class="plot"></div>
+  </figure>
+  <figure>
+    <h3>What rose and what fell</h3>
+    <p class="sub">Share of comics using words from each topic, sorted by change</p>
+    <div class="legend"><span><i class="k dot old"></i><span data-n="early.0"></span>–<span data-n="early.1"></span></span><span><i class="k dot s1"></i><span data-n="late.0"></span>–<span data-n="late.1"></span></span></div>
+    <div id="themes" class="plot"></div>
+    <figcaption>Sex and love barely moved. Doctor jokes nearly vanished.</figcaption>
+  </figure>
+</section>
+
+<section id="shape">
+  <h2>One panel became five, then four</h2>
+  <p>Early SMBC was mostly single drawings with a caption. From 2009 the strips grew quickly, and they peaked in 2016.</p>
+  <div class="pair">
+    <figure><h3>Panels per comic, on average</h3><div id="panels" class="plot"></div></figure>
+    <figure><h3>Words per comic, on average</h3><div id="wordcount" class="plot"></div></figure>
+  </div>
+  <p>Hover text, the extra joke that appears when you point at the comic, is missing from 2005 to 2014. It arrived during 2015 and has been on nearly every comic since.</p>
+  <h3>Record holders</h3>
+  <ul id="records" class="records"></ul>
+</section>
+
+<section id="words">
+  <h2>From handy tips to the human condition</h2>
+  <p>These words turn up in unusually many comics of each period, compared with all the other years. They are in order, strongest first.</p>
+  <div id="eras" class="eras"></div>
+</section>
+
+<section id="cast">
+  <h2>The cast: God, robots and someone called Sally</h2>
+  <p>SMBC has few regular characters. But God speaks in <b data-n="roles.God.total"></b> comics, more than Batman, Superman, Jesus and the Devil put together.</p>
+  <div class="pair">
+    <figure><h3>Comics where this character speaks</h3><div id="roles" class="plot"></div></figure>
+    <figure><h3>Comics where someone with this name speaks</h3><div id="names" class="plot"></div>
+    <figcaption>These are favorite names, not recurring people. One Sally is a child, and another is being dumped by a robot.</figcaption></figure>
+  </div>
+</section>
+
+<section id="explorer">
+  <h2>Look up any word</h2>
+  <p>See how often a word or two-word phrase appears in the comics. Compare up to three, separated by commas.</p>
+  <form id="word-form">
+    <label for="word-input">Words</label>
+    <div class="row"><input id="word-input" type="text" value="god, science, humans" autocomplete="off" autocapitalize="none" spellcheck="false"><button>Show</button></div>
+  </form>
+  <p class="chips">Try <button type="button" data-words="hitler, batman, jesus">hitler, batman, jesus</button><button type="button" data-words="penis, consciousness">penis, consciousness</button><button type="button" data-words="utopia, death">utopia, death</button><button type="button" data-words="mom, dad">mom, dad</button></p>
+  <p id="word-status" role="status"></p>
+  <figure>
+    <h3>Share of each year’s comics that use the word</h3>
+    <div id="word-legend" class="legend"></div>
+    <div id="word-chart" class="plot"></div>
+    <figcaption>Exact matches only, so “robot” does not include “robots”. Words in fewer than five comics, and phrases in fewer than ten, are left out.</figcaption>
+  </figure>
+</section>
+
+<section id="map" class="wide">
+  <h2>A map of every joke</h2>
+  <p>Each dot is a comic. Comics about similar things sit close together. Pick a topic to light it up, or a dot to see its closest relatives.</p>
+  <div class="controls">
+    <div><label for="topic">Topic</label><select id="topic"></select></div>
+    <div class="finder"><label for="find">Find a title or date</label><input id="find" type="search" autocomplete="off" placeholder="Sleeping Beauty"><ul id="found" hidden></ul></div>
+    <button type="button" id="random">Random comic</button>
+  </div>
+  <div class="mapgrid">
+    <div id="map-plot" class="plot"></div>
+    <aside id="picked" aria-live="polite"></aside>
+  </div>
+  <p class="cap">A computer grouped the comics from written explanations of the jokes. Directions on the map mean nothing, only closeness does. Comics before 2015 mostly have a date for a title.</p>
+</section>
+
+<section id="data">
+  <h2>Get the data</h2>
+  <p>The counts on this page come from these files. They hold numbers, titles and links, and no comic text or images.</p>
+  <table class="files">
+    <thead><tr><th>File</th><th>What is in it</th></tr></thead>
+    <tbody>
+      <tr><td><a href="tables/comics.csv" download>comics.csv</a></td><td>One row per comic: date, title, link, topic, panels, characters, words, image size and color</td></tr>
+      <tr><td><a href="tables/word_counts.csv" download>word_counts.csv</a></td><td>How many comics used each word or phrase, by year</td></tr>
+      <tr><td><a href="tables/summary.json" download>summary.json</a></td><td>The numbers behind the charts, with 95% ranges</td></tr>
+    </tbody>
+  </table>
+  <h3>Start with Python</h3>
+<pre tabindex="0"><code>import pandas as pd
+
+site = "https://matthewdeanmartin.github.io/smbc_scraper/tables/"
+comics = pd.read_csv(site + "comics.csv", parse_dates=["date"])
+
+# Which topics take the most words to set up?
+comics.groupby("topic").words.median().sort_values()</code></pre>
+  <h3>Ideas to try</h3>
+  <ul>
+    <li>Predict a comic’s year from its shape, colors and topic.</li>
+    <li>Find out if weekends are different.</li>
+    <li>Test whether topics come in streaks, or whether each day is a fresh roll.</li>
+    <li>Pair <code>word_counts.csv</code> with Google Trends. Does SMBC lead or follow?</li>
+  </ul>
+
+  <h3>How it was made, and what can be wrong</h3>
+  <ul>
+    <li><b>AI models read the comics.</b> They transcribed every panel, and they make mistakes, mostly about who said what. In a check of 1,000 comics, two models disagreed on the speaker of 3.4% of spoken lines.</li>
+    <li><b>Topic charts match word lists.</b> “Doctors” counts the word “doctor”, so a comic that only shows a hospital is missed. Bonus panels count. Hover text does not.</li>
+    <li><b>Charts by year start in 2005,</b> because only 132 comics are older.</li>
+    <li><b>Two different models wrote the transcripts.</b> On the same 1,000 comics, their panel and word counts were nearly equal. The map uses one model for every comic.</li>
+    <li><b>Map topics are rough.</b> About a fifth of the comics fit no topic well and are labeled “Hard to classify”.</li>
+  </ul>
+  <p>The code is <a href="https://github.com/matthewdeanmartin/smbc_scraper">on GitHub</a>. To read the comics as text, visit <a href="https://matthewdeanmartin.github.io/smbc_for_the_blind/">SMBC for the Blind</a>.</p>
+</section>
+</main>
+<footer><p>SMBC is copyright <a href="https://www.smbc-comics.com">Zach Weinersmith</a>. This is a fan project. Data through <span data-n="built_from"></span>.</p></footer>
+<div id="tip" hidden></div>
+</body>
+</html>
