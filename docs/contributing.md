@@ -48,13 +48,13 @@ docs site.
 
 - The scrapers are async.
 - `loguru` handles logging.
-- HTTP requests go through the cached, rate-limited `HttpClient`.
+- HTTP requests go through the rate-limited `HttpClient`: `get` caches, `fetch` does not.
 - Export order follows the `ComicRow` field order.
 
 ## Helpful commands during development
 
-```powershell
+```bash
 make docs-serve
-make smbc-update
-make smbc-images
+make check
+make sync
 ```

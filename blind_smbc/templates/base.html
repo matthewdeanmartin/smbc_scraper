@@ -1,29 +1,47 @@
+{% import "macros.html" as ui with context %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}SMBC for the Blind{% endblock %}</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{% endblock %}">
+    <link rel="canonical" href="{{ address }}">
+    <meta property="og:site_name" content="SMBC for the Blind">
+    <meta property="og:type" content="{% block type %}website{% endblock %}">
+    <meta property="og:title" content="{{ self.title() }}">
+    <meta property="og:description" content="{{ self.description() }}">
+    <meta property="og:url" content="{{ address }}">
+    <link rel="alternate" type="application/atom+xml" title="New comics" href="{{ root }}feed.xml">
+    <link rel="preload" href="{{ root }}static/fonts/public-sans/PublicSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ root }}static/site.css">
+    {% block head %}{% endblock %}
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Skip to main content</a>
-    <header>
-        <nav aria-label="Main Navigation">
-            <ul>
-                <li><a href="/index.html">Latest</a></li>
-                <li><a href="/search.html">Search</a></li>
-                <li><a href="/about.html">About</a></li>
-            </ul>
-        </nav>
+    <a class="usa-skipnav" href="#main">Skip to main content</a>
+    <header class="site-header">
+        <div class="wrap">
+            <p class="site-name"><a href="{{ root }}index.html">SMBC for the Blind</a></p>
+            <nav class="site-nav" aria-label="Site">
+                <ul>
+                    {% for name, target in [("Archive", "archive.html"), ("Characters", "characters.html"), ("Search", "search.html"), ("About", "about.html")] %}
+                    <li><a href="{{ root }}{{ target }}"{% if path == target %} aria-current="page"{% endif %}>{{ name }}</a></li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        </div>
     </header>
-
-    <main id="main-content">
+    <div class="wrap">
+        {% block crumbs %}{% endblock %}
+    </div>
+    <main id="main" class="wrap" tabindex="-1">
         {% block content %}{% endblock %}
     </main>
-
-    <footer>
-        <p>SMBC transformation by Matthew Martin. Comics &copy; Zach Weinersmith. <a href="https://www.smbc-comics.com">Original</a> | <a href="https://www.patreon.com/ZachWeinersmith">Patreon</a></p>
+    <footer class="site-footer">
+        <div class="wrap">
+            <p>Comics are copyright Zach Weinersmith. Read the originals at <a href="https://www.smbc-comics.com/">smbc-comics.com</a> and support them on <a href="https://www.patreon.com/ZachWeinersmith">Patreon</a>.</p>
+            <p>Transcripts were written by AI for a project by Matthew Martin. <a href="{{ root }}about.html">About this site</a>. <a href="{{ root }}feed.xml">Atom feed</a>.</p>
+        </div>
     </footer>
 </body>
 </html>

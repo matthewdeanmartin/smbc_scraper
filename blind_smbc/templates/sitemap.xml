@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for address, changed in pages %}
+<url><loc>{{ address }}</loc>{% if changed %}<lastmod>{{ changed }}</lastmod>{% endif %}</url>
+{% endfor %}
+</urlset>

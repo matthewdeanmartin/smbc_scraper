@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}SMBC comics by character: God, robots, Batman and more{% endblock %}
+{% block description %}Find Saturday Morning Breakfast Cereal comics by who speaks in them, from God and Satan to robots, aliens, genies and economists.{% endblock %}
+{% block content %}
+<h1>Characters</h1>
+<p class="lead">Comics grouped by who speaks in them.</p>
+<ul class="tiles">
+    {% for character in cast %}
+    <li><a class="tile" href="{{ character.path }}">{{ character.name }} <small>{{ character.comics|length }} comics</small></a></li>
+    {% endfor %}
+</ul>
+{% endblock %}

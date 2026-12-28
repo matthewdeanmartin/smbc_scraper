@@ -3,47 +3,27 @@ ifneq (,$(wildcard ./.env))
     export
 endif
 
-PYTHON ?= uv run
-SCRAPER := $(PYTHON) smbc-scrape
-LOG_LEVEL ?= INFO
-MAX_RATE ?= 10.0
-OUTPUT_DIR ?= out
-DATA_DIR ?= data
-CACHE_DIR ?= .cache
+SCRAPER := uv run smbc-scrape
 DOCS_FILES := README.md docs
 
-.PHONY: help sync test lint mypy ty check docs docs-build docs-serve format-md spellcheck smbc smbc-all smbc-fill-in-missing smbc-rebuild smbc-update smbc-images wiki ohnorobot ocr ocr-multi ocr-gold ocr-stageplay web-gen web-clean web-serve web-open
+.PHONY: help install test lint mypy ty check docs docs-build docs-serve format-md spellcheck sync transcribe dataset wiki ohnorobot web-css web-gen web-serve
 
 help:
-	@echo "Targets:"
-	@echo "  make sync"
-	@echo "  make test"
-	@echo "  make lint"
-	@echo "  make mypy"
-	@echo "  make ty"
-	@echo "  make check"
-	@echo "  make docs-build"
-	@echo "  make docs-serve"
-	@echo "  make format-md"
-	@echo "  make spellcheck"
-	@echo "  make smbc START_ID=1 END_ID=7645"
-	@echo "  make smbc-all"
-	@echo "  make smbc-fill-in-missing"
-	@echo "  make smbc-rebuild"
-	@echo "  make smbc-update [START_ID=7501] [BOOTSTRAP_LOOKBACK=50]"
-	@echo "  make smbc-images"
+	@echo "Data:"
+	@echo "  make sync                      - Fetch every page and image we don't have yet"
+	@echo "  make transcribe RUN=2027 MAX_COST=1 - Transcribe comics no trusted run has. Add RUN to best.json"
 	@echo "  make wiki START_ID=1 END_ID=7645"
 	@echo "  make ohnorobot LIMIT=100"
-	@echo "  make ocr"
-	@echo "  make ocr-multi MODELS='model1 model2'  - OCR with multiple models → variants CSV"
-	@echo "  make ocr-gold [GOLD_MODEL=...]          - Synthesise gold from variants CSV"
-	@echo "  make ocr-stageplay [STAGEPLAY_MODEL=...] - Build website-safe script text"
-	@echo "  make web-gen          - Generate the accessible static site"
-	@echo "  make web-clean        - Remove the generated static site"
-	@echo "  make web-serve        - Serve the generated site locally"
-	@echo "  make web-open         - Generate, open in browser, and serve"
+	@echo "  make dataset                   - Export the best transcripts as flat CSV and Parquet tables"
+	@echo "Site:"
+	@echo "  make web-gen                   - Build the accessible site into blind_smbc/dist"
+	@echo "  make web-serve                 - Build it and serve it at http://localhost:8080"
+	@echo "  make web-css                   - Rebuild the stylesheet from USWDS (needs Node)"
+	@echo "Development:"
+	@echo "  make install | test | lint | mypy | ty | check"
+	@echo "  make docs-build | docs-serve | format-md | spellcheck"
 
-sync:
+install:
 	uv sync
 
 test:
@@ -53,7 +33,7 @@ lint:
 	uv run ruff check .
 
 mypy:
-	uv run mypy smbc_scraper test
+	uv run mypy smbc_scraper blind_smbc test
 
 ty:
 	uv run ty check smbc_scraper test
@@ -74,53 +54,27 @@ format-md:
 spellcheck:
 	uv run codespell README.md docs
 
-smbc:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" smbc --start-id "$(START_ID)" --end-id "$(END_ID)"
+sync:
+	$(SCRAPER) sync
 
-smbc-all:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" smbc-all $(if $(LIMIT),--limit "$(LIMIT)",)
+transcribe:
+	$(SCRAPER) transcribe --new --run "$(RUN)" --max-cost "$(MAX_COST)"
 
-smbc-fill-in-missing:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" smbc-missing
-
-smbc-rebuild:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" smbc-rebuild
-
-smbc-update:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" smbc-update $(if $(START_ID),--start-id "$(START_ID)",) $(if $(BOOTSTRAP_LOOKBACK),--bootstrap-lookback "$(BOOTSTRAP_LOOKBACK)",)
-
-smbc-images:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" smbc-images
+dataset:
+	$(SCRAPER) dataset --run best
 
 wiki:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" wiki --start-id "$(START_ID)" --end-id "$(END_ID)"
+	$(SCRAPER) wiki --start-id "$(START_ID)" --end-id "$(END_ID)"
 
 ohnorobot:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" ohnorobot --limit "$(LIMIT)"
+	$(SCRAPER) ohnorobot --limit "$(LIMIT)"
 
-ocr:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" ocr
-
-# MODELS="google/gemini-2.5-flash-lite anthropic/claude-3.5-haiku" make ocr-multi
-ocr-multi:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" ocr-multi --models $(MODELS) $(if $(LIMIT),--limit "$(LIMIT)",) $(if $(CONCURRENCY),--concurrency "$(CONCURRENCY)",)
-
-# GOLD_MODEL="google/gemini-2.5-flash" make ocr-gold
-ocr-gold:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" ocr-gold $(if $(GOLD_MODEL),--model "$(GOLD_MODEL)",) $(if $(LIMIT),--limit "$(LIMIT)",) $(if $(CONCURRENCY),--concurrency "$(CONCURRENCY)",)
-
-# STAGEPLAY_MODEL="google/gemini-2.5-flash" make ocr-stageplay
-ocr-stageplay:
-	$(SCRAPER) --log-level "$(LOG_LEVEL)" --max-rate "$(MAX_RATE)" --output-dir "$(OUTPUT_DIR)" --data-dir "$(DATA_DIR)" --cache-dir "$(CACHE_DIR)" ocr-stageplay $(if $(STAGEPLAY_MODEL),--model "$(STAGEPLAY_MODEL)",) $(if $(LIMIT),--limit "$(LIMIT)",) $(if $(CONCURRENCY),--concurrency "$(CONCURRENCY)",)
+# Needs Node. Run after changing blind_smbc/uswds/site.scss.
+web-css:
+	cd blind_smbc/uswds && npm ci --ignore-scripts && npm run build
 
 web-gen:
-	cd blind_smbc && $(PYTHON) python generator.py
+	uv run python blind_smbc/generator.py
 
-web-clean:
-	powershell -Command "if (Test-Path blind_smbc/dist) { Remove-Item -Recurse -Force blind_smbc/dist }"
-
-web-serve:
-	cd blind_smbc/dist && python -m http.server 8080
-
-web-open: web-gen
-	start http://localhost:8000 && cd blind_smbc/dist && python -m http.server 8080
+web-serve: web-gen
+	uv run python -m http.server 8080 --bind 127.0.0.1 --directory blind_smbc/dist

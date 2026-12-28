@@ -52,7 +52,7 @@ class ComicRow(BaseModel):
     )
 
     page_title: str | None = Field(
-        None, description="The <title> of the comic's HTML page."
+        None, description="The comic's title, or the page's <title> for other sources."
     )
 
     # --- Source-specific metadata ---

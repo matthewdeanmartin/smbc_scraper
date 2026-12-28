@@ -41,6 +41,14 @@ class HttpGetClient(Protocol):
     async def get(self, url: str) -> Optional[httpx2.Response]: ...
 
 
+class FetchClient(Protocol):
+    """Protocol for collaborators that need uncached requests."""
+
+    async def fetch(
+        self, url: str, *, allow_server_error: bool = False
+    ) -> Optional[httpx2.Response]: ...
+
+
 class HttpClient:
     """HTTP wrapper with caching, retries, and rate limiting."""
 
@@ -74,28 +82,47 @@ class HttpClient:
             transport=transport,
             headers={"User-Agent": user_agent},
         )
+        self.uncached = httpx2.AsyncClient(
+            headers={"User-Agent": user_agent}, timeout=60.0, follow_redirects=True
+        )
         logger.info(
             "HttpClient initialized. "
             f"Rate limit: {rate_limit} req/s. Cache: {cache_dir}"
         )
 
     async def get(self, url: str) -> Optional[httpx2.Response]:
-        """Performs a rate-limited, retrying GET request."""
+        """Performs a cached, rate-limited, retrying GET request."""
+        return await self._request(self.client, url, allow_server_error=False)
+
+    async def fetch(
+        self, url: str, *, allow_server_error: bool = False
+    ) -> Optional[httpx2.Response]:
+        """Like get, but always goes to the network.
+
+        For pages that change, and for files the caller stores itself.
+        """
+        return await self._request(
+            self.uncached, url, allow_server_error=allow_server_error
+        )
+
+    async def _request(
+        self, client: httpx2.AsyncClient, url: str, *, allow_server_error: bool
+    ) -> Optional[httpx2.Response]:
         await self.rate_limiter.wait()
 
         try:
-            async for attempt in self.retryer:
+            # copy() because one AsyncRetrying keeps per-call state.
+            async for attempt in self.retryer.copy():
                 with attempt:
                     logger.debug(
                         f"GET {url} (Attempt {attempt.retry_state.attempt_number})"
                     )
-                    response = await self.client.get(url)
+                    response = await client.get(url)
 
                     # Raise for 403 (Forbidden), 429 (Too Many Requests),
                     # and 5xx errors to trigger retry
-                    if (
-                        response.status_code in {403, 429}
-                        or response.status_code >= 500
+                    if response.status_code in {403, 429} or (
+                        response.status_code >= 500 and not allow_server_error
                     ):
                         response.raise_for_status()
 
@@ -107,6 +134,7 @@ class HttpClient:
         return None  # Should be unreachable
 
     async def close(self):
-        """Closes the underlying httpx2 client."""
+        """Closes the underlying httpx2 clients."""
         await self.client.aclose()
+        await self.uncached.aclose()
         logger.info("HttpClient closed.")

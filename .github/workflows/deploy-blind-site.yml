@@ -1,12 +1,8 @@
 name: Deploy Blind SMBC Site to GH Pages
 
+# Manual only: publishing needs the author's permission first, and the transcripts
+# have to be committed somewhere this job can read them.
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'blind_smbc/**'
-      - 'gold_data/smbc_ground_truth.csv'
   workflow_dispatch:
 
 permissions:
@@ -33,9 +29,7 @@ jobs:
         run: uv sync
 
       - name: Generate site
-        run: |
-          cd blind_smbc
-          uv run python generator.py
+        run: uv run python blind_smbc/generator.py --data out
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5.0.1

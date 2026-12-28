@@ -2,293 +2,171 @@ from __future__ import annotations
 
 from datetime import date
 from pathlib import Path
-from types import SimpleNamespace
-from typing import Optional
 
 import httpx2
 import pytest
 
 from smbc_scraper.models import ComicRow
+from smbc_scraper.sources import smbc
 from smbc_scraper.sources.smbc import (
-    IncrementalScrapeState,
+    ARCHIVE_URL,
+    ArchiveEntry,
     SmbcScraper,
-    resolve_incremental_start_id,
-    save_incremental_state,
+    parse_archive,
+    parse_page,
 )
 
+PNG = b"\x89PNG\r\n\x1a\n fake"
+HOST = "https://www.smbc-comics.com"
+ARCHIVE = """
+<select name="comic"><option value="">Select a comic...</option>
+<option value="comic/2002-09-05">September 5, 2002 - 2002-09-05</option>
+<option value="comic/critical">September 1, 2024 - Critical - Part 2</option>
+</select>
+"""
 
-class DummyHttpClient:
-    async def get(self, url: str) -> Optional[httpx2.Response]:
-        raise AssertionError("HTTP should not be called in parser unit tests")
+
+def page_html(slug: str, votey: str) -> str:
+    """The markup the site has really used since at least 2025."""
+    return f"""
+    <html><head><title>Saturday Morning Breakfast Cereal - {slug}</title>
+    <script type='application/ld+json'>
+    {{"url": "{HOST}/comic/{slug}", "datePublished": "2024-09-01T07:05:00-05:00"}}
+    </script></head><body>
+    <div id="cc-comicbody"><img title="hover" src="{HOST}/comics/{slug}.png"
+      id="cc-comic" /></div>
+    <div id="aftercomic" onclick='toggleBlock("aftercomic")' style="display:none;">
+      <img src='{HOST}/comics/{votey}'></div>
+    </body></html>
+    """
+
+
+class FakeSite:
+    """Serves the archive (with its odd status 500), pages and images."""
+
+    def __init__(self, pages: dict[str, str]):
+        self.pages = pages
+        self.requests: list[str] = []
+
+    async def fetch(
+        self, url: str, *, allow_server_error: bool = False
+    ) -> httpx2.Response | None:
+        self.requests.append(url)
+        if url == ARCHIVE_URL:
+            return httpx2.Response(500, text=ARCHIVE) if allow_server_error else None
+        if "/comics/" in url:
+            return httpx2.Response(200, content=PNG)
+        return httpx2.Response(200, text=self.pages[url.rsplit("/", 1)[-1]])
+
+
+@pytest.fixture(autouse=True)
+def small_archive(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(smbc, "MIN_ARCHIVE_ENTRIES", 2)
 
 
 @pytest.fixture
-def smbc_scraper(tmp_path: Path) -> SmbcScraper:
-    return SmbcScraper(http_client=DummyHttpClient(), data_dir=str(tmp_path))
-
-
-def build_comic_row(slug: str, day: int) -> ComicRow:
-    return ComicRow(
-        url=f"https://www.smbc-comics.com/comic/{slug}",
-        slug=slug,
-        date=date(2024, 9, day),
-        page_title=slug.title(),
-        source="smbc",
+def site() -> FakeSite:
+    return FakeSite(
+        {
+            "2002-09-05": page_html("2002-09-05", ""),
+            "critical": page_html("critical", "criticalafter.png"),
+        }
     )
 
 
-class TestSmbcScraperParsing:
-    def test_parse_page_downloads_votey_once(
-        self, smbc_scraper: SmbcScraper, tmp_path: Path
-    ):
-        html = """
-        <html>
-          <head>
-            <title>Saturday Morning Breakfast Cereal - Critical</title>
-            <script type="application/ld+json">
-              {
-                "datePublished": "2024-09-01T00:00:00Z",
-                "url": "https://www.smbc-comics.com/comic/critical"
-              }
-            </script>
-          </head>
-          <body>
-            <div id="comic">
-              <img id="cc-comic" src="/comics/critical.png" title="hover text" />
-            </div>
-            <img id="aftercomic" src="/comics/criticalafter.png" title="bonus text" />
-          </body>
-        </html>
-        """
-
-        comic_row, images_to_download = smbc_scraper._parse_page(
-            "https://www.smbc-comics.com/comic/critical", html
-        )
-
-        assert comic_row is not None
-        assert comic_row.slug == "critical"
-        assert comic_row.date == date(2024, 9, 1)
-        assert comic_row.hover_text == "hover text"
-        assert comic_row.votey_text == "bonus text"
-        assert images_to_download == [
-            (
-                "https://www.smbc-comics.com/comics/critical.png",
-                tmp_path / "images" / "2024" / "09" / "01" / "critical-main.png",
-            ),
-            (
-                "https://www.smbc-comics.com/comics/criticalafter.png",
-                tmp_path / "images" / "2024" / "09" / "01" / "critical-votey.png",
-            ),
-        ]
-
-    def test_parse_page_can_infer_date_from_image_url(
-        self, smbc_scraper: SmbcScraper, tmp_path: Path
-    ):
-        html = """
-        <html>
-          <head>
-            <title>Saturday Morning Breakfast Cereal - Chips</title>
-            <link rel="canonical" href="https://www.smbc-comics.com/comic/chips" />
-          </head>
-          <body>
-            <div id="comic">
-              <img src="/comics/20020905-2.gif" title="first hover" />
-            </div>
-          </body>
-        </html>
-        """
-
-        comic_row, images_to_download = smbc_scraper._parse_page(
-            "https://www.smbc-comics.com/index.php?db=comics&id=1", html
-        )
-
-        assert comic_row is not None
-        assert comic_row.slug == "chips"
-        assert comic_row.date == date(2002, 9, 5)
-        assert images_to_download == [
-            (
-                "https://www.smbc-comics.com/comics/20020905-2.gif",
-                tmp_path / "images" / "2002" / "09" / "05" / "chips-main.gif",
-            )
-        ]
-
-    def test_parse_page_preserves_undated_comics_with_misc_paths(
-        self, smbc_scraper: SmbcScraper, tmp_path: Path
-    ):
-        html = """
-        <html>
-          <head>
-            <title>Saturday Morning Breakfast Cereal - Mystery</title>
-            <link rel="canonical" href="https://www.smbc-comics.com/comic/mystery" />
-          </head>
-          <body>
-            <div id="comic">
-              <img src="/comics/mystery.png" alt="mystery hover" />
-            </div>
-            <img id="aftercomic" src="/comics/mysteryafter.png" alt="mystery bonus" />
-          </body>
-        </html>
-        """
-
-        comic_row, images_to_download = smbc_scraper._parse_page(
-            "https://www.smbc-comics.com/comic/mystery", html
-        )
-
-        assert comic_row is not None
-        assert comic_row.slug == "mystery"
-        assert comic_row.date is None
-        assert comic_row.hover_text == "mystery hover"
-        assert comic_row.votey_text == "mystery bonus"
-        assert images_to_download == [
-            (
-                "https://www.smbc-comics.com/comics/mystery.png",
-                tmp_path / "images" / "misc" / "mystery-main.png",
-            ),
-            (
-                "https://www.smbc-comics.com/comics/mysteryafter.png",
-                tmp_path / "images" / "misc" / "mystery-votey.png",
-            ),
-        ]
+def test_parse_archive_reads_slugs_and_dates() -> None:
+    assert parse_archive(ARCHIVE) == [
+        ArchiveEntry("2002-09-05", date(2002, 9, 5), "2002-09-05"),
+        ArchiveEntry("critical", date(2024, 9, 1), "Critical - Part 2"),
+    ]
 
 
-class TestSmbcIncrementalState:
-    def test_resolve_incremental_start_id_uses_saved_state(self, tmp_path: Path):
-        state_path = tmp_path / "state.json"
-        save_incremental_state(state_path, IncrementalScrapeState(last_scraped_id=1234))
-
-        start_id, state = resolve_incremental_start_id(state_path)
-
-        assert start_id == 1235
-        assert state == IncrementalScrapeState(last_scraped_id=1234)
-
-    def test_resolve_incremental_start_id_requires_bootstrap(self, tmp_path: Path):
-        with pytest.raises(ValueError, match="No incremental state file found"):
-            resolve_incremental_start_id(tmp_path / "missing-state.json")
+def test_parse_page_finds_votey_inside_its_div() -> None:
+    page = parse_page("x", page_html("critical", "criticalafter.png"))
+    assert page is not None
+    assert page.votey_image_url == f"{HOST}/comics/criticalafter.png"
+    assert page.main_image_url == f"{HOST}/comics/critical.png"
+    assert page.row.slug == "critical"
+    assert page.row.date == date(2024, 9, 1)
+    assert page.row.hover_text == "hover"
 
 
-class TestSmbcIncrementalAndBackfill:
-    @pytest.mark.asyncio
-    async def test_discover_latest_legacy_id_finds_boundary(
-        self, smbc_scraper: SmbcScraper, monkeypatch: pytest.MonkeyPatch
-    ):
-        async def fake_latest_slug():
-            return "latest"
+def test_parse_page_treats_bare_directory_as_no_votey() -> None:
+    page = parse_page("x", page_html("critical", ""))
+    assert page is not None
+    assert page.votey_image_url is None
 
-        async def fake_get_row(probe_id: int):
-            slug = "latest" if probe_id >= 37 else f"older-{probe_id}"
-            return build_comic_row(slug, 1)
 
-        monkeypatch.setattr(smbc_scraper, "get_latest_comic_slug", fake_latest_slug)
-        monkeypatch.setattr(smbc_scraper, "_get_row_for_legacy_id", fake_get_row)
+def test_parse_page_infers_date_from_image_name() -> None:
+    html = '<div id="comic"><img src="/comics/20020905-2.gif"></div>'
+    page = parse_page(f"{HOST}/comic/chips", html)
+    assert page is not None
+    assert page.row.slug == "chips"
+    assert page.row.date == date(2002, 9, 5)
 
-        latest_id = await smbc_scraper.discover_latest_legacy_id(initial_probe_id=64)
 
-        assert latest_id == 37
+def test_parse_page_without_comic_returns_none() -> None:
+    assert parse_page("x", "<html></html>") is None
 
-    @pytest.mark.asyncio
-    async def test_scrape_full_archive_uses_discovered_latest_id(
-        self, smbc_scraper: SmbcScraper, monkeypatch: pytest.MonkeyPatch
-    ):
-        async def fake_discover_latest():
-            return 42
 
-        async def fake_scrape_range(start_id: int, end_id: int):
-            assert start_id == 1
-            assert end_id == 42
-            return [build_comic_row("forty-two", 1)]
+@pytest.mark.asyncio
+async def test_sync_fetches_everything_then_nothing(
+    site: FakeSite, tmp_path: Path
+) -> None:
+    rows, report = await SmbcScraper(site, tmp_path).sync()
+    # The archive's title wins, because page titles can belong to another comic.
+    assert {row.slug: row.page_title for row in rows} == {
+        "2002-09-05": "2002-09-05",
+        "critical": "Critical - Part 2",
+    }
+    assert (report.pages_fetched, report.images_fetched) == (2, 3)
+    assert report.no_votey == ["2002-09-05"]
+    folder = tmp_path / "images" / "2024" / "09" / "01"
+    assert (folder / "critical-votey.png").read_bytes() == PNG
 
-        monkeypatch.setattr(
-            smbc_scraper, "discover_latest_legacy_id", fake_discover_latest
-        )
-        monkeypatch.setattr(smbc_scraper, "scrape_id_range", fake_scrape_range)
+    site.requests.clear()
+    rows, report = await SmbcScraper(site, tmp_path).sync(rows)
+    assert site.requests == [ARCHIVE_URL]
+    assert len(rows) == 2
 
-        rows, latest_id = await smbc_scraper.scrape_full_archive()
 
-        assert latest_id == 42
-        assert [row.slug for row in rows] == ["forty-two"]
+@pytest.mark.asyncio
+async def test_sync_keeps_legacy_ids_and_delisted_comics(
+    site: FakeSite, tmp_path: Path
+) -> None:
+    old = [
+        ComicRow(url=f"{HOST}/comic/{slug}", slug=slug, legacy_id=i, source="smbc")
+        for i, slug in enumerate(["critical", "delisted"], start=1)
+    ]
+    rows, _ = await SmbcScraper(site, tmp_path).sync(old)
+    assert {row.slug: row.legacy_id for row in rows} == {
+        "2002-09-05": None,
+        "critical": 1,
+        "delisted": 2,
+    }
 
-    @pytest.mark.asyncio
-    async def test_scrape_incremental_stops_after_bounded_misses(
-        self, smbc_scraper: SmbcScraper, monkeypatch: pytest.MonkeyPatch
-    ):
-        calls: list[int] = []
-        available_rows = {
-            5: build_comic_row("five", 5),
-            7: build_comic_row("seven", 7),
-        }
 
-        async def fake_scrape_one(comic_id: int):
-            calls.append(comic_id)
-            return available_rows.get(comic_id)
+@pytest.mark.asyncio
+async def test_sync_rejects_the_latest_comic_served_for_another(
+    site: FakeSite, tmp_path: Path
+) -> None:
+    site.pages["2002-09-05"] = site.pages["critical"]
+    rows, report = await SmbcScraper(site, tmp_path).sync()
+    assert [row.slug for row in rows] == ["critical"]
+    assert report.failed_pages == ["2002-09-05"]
 
-        monkeypatch.setattr(smbc_scraper, "_scrape_one_comic", fake_scrape_one)
 
-        rows, last_successful_id = await smbc_scraper.scrape_incremental(
-            start_id=5, stop_after_missing=2
-        )
+@pytest.mark.asyncio
+async def test_sync_limit_takes_newest_first(site: FakeSite, tmp_path: Path) -> None:
+    rows, report = await SmbcScraper(site, tmp_path).sync(limit=1)
+    assert [row.slug for row in rows] == ["critical"]
+    assert report.pages_fetched == 1
 
-        assert [row.slug for row in rows] == ["five", "seven"]
-        assert last_successful_id == 7
-        assert calls == [5, 6, 7, 8, 9]
 
-    @pytest.mark.asyncio
-    async def test_backfill_images_skips_existing_files(
-        self, smbc_scraper: SmbcScraper, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-    ):
-        source_csv = tmp_path / "smbc_ground_truth.csv"
-        source_csv.write_text(
-            "url,slug,comic_text,hover_text,votey_text,date,page_title,source,transcript_quality\n"
-            "https://www.smbc-comics.com/comic/critical,critical,,,,2024-09-01,Critical,smbc,\n",
-            encoding="utf-8",
-        )
-
-        html = """
-        <html>
-          <head>
-            <title>Saturday Morning Breakfast Cereal - Critical</title>
-            <script type="application/ld+json">
-              {
-                "datePublished": "2024-09-01T00:00:00Z",
-                "url": "https://www.smbc-comics.com/comic/critical"
-              }
-            </script>
-          </head>
-          <body>
-            <div id="comic">
-              <img id="cc-comic" src="/comics/critical.png" title="hover text" />
-            </div>
-            <img id="aftercomic" src="/comics/criticalafter.png" title="bonus text" />
-          </body>
-        </html>
-        """
-
-        existing_main_path = (
-            tmp_path / "images" / "2024" / "09" / "01" / "critical-main.png"
-        )
-        existing_main_path.parent.mkdir(parents=True, exist_ok=True)
-        existing_main_path.write_bytes(b"already-here")
-
-        async def fake_get(_url: str):
-            return SimpleNamespace(
-                status_code=200,
-                url="https://www.smbc-comics.com/comic/critical",
-                text=html,
-            )
-
-        downloaded_paths: list[Path] = []
-
-        async def fake_download(_url: str, path: Path) -> bool:
-            downloaded_paths.append(path)
-            return True
-
-        monkeypatch.setattr(smbc_scraper.client, "get", fake_get)
-        monkeypatch.setattr(smbc_scraper, "_download_image", fake_download)
-
-        downloaded = await smbc_scraper.backfill_images(
-            source_csv_path=source_csv, concurrency=1
-        )
-
-        assert downloaded == 1
-        assert downloaded_paths == [
-            tmp_path / "images" / "2024" / "09" / "01" / "critical-votey.png"
-        ]
+@pytest.mark.asyncio
+async def test_sync_refuses_a_broken_archive(
+    site: FakeSite, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(smbc, "MIN_ARCHIVE_ENTRIES", 3)
+    with pytest.raises(RuntimeError, match="only 2 comics"):
+        await SmbcScraper(site, tmp_path).sync()

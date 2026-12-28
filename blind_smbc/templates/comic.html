@@ -1,86 +1,81 @@
 {% extends "base.html" %}
-
-{% block title %}SMBC Comic: {{ comic.slug }} ({{ comic.date }}) - SMBC for the Blind{% endblock %}
+{% block title %}{{ comic.title }}{% if not comic.dated %} ({{ comic.long_date }}){% endif %}: SMBC comic transcript{% endblock %}
+{% block description %}{{ comic.summary }}{% endblock %}
+{% block type %}article{% endblock %}
+{% block head %}<script type="application/ld+json">{{ data|tojson }}</script>{% endblock %}
+{% block crumbs %}
+{% if comic.date %}{{ ui.crumbs(root, [("Archive", "archive.html"), (comic.date.year, "archive/" ~ comic.date.year ~ ".html")], comic.title) }}{% endif %}
+{% endblock %}
 
 {% block content %}
 <article>
-    <header>
-        <h1>Comic Date: {{ comic.date }}</h1>
-        <p class="comic-meta">Slug: {{ comic.slug }}</p>
-    </header>
+    <h1>{{ comic.title }}</h1>
+    {% if comic.date and not comic.dated %}
+    <p class="meta">{{ ui.when(comic) }}</p>
+    {% endif %}
 
-    <nav aria-label="Comic Navigation">
+    <div class="split">
+    <div>
+    {% if comic.panels %}
+    <h2 id="script">Script</h2>
+    {{ ui.script(comic.panels) }}
+    {% else %}
+    <p>{{ comic.summary }}</p>
+    {% endif %}
+
+    {% if comic.votey %}
+    <h2 id="bonus">Bonus panel</h2>
+    {{ ui.script(comic.votey) }}
+    {% endif %}
+
+    {% if comic.hover %}
+    <h2 id="hover">Hover text</h2>
+    <p>{{ comic.hover }}</p>
+    {% endif %}
+
+    </div>
+
+    <nav class="comic-nav side" aria-label="More comics">
         <ul>
-            {% if prev_slug %}
-            <li><a id="nav-prev" href="/comics/{{ prev_slug }}.html?focus=prev">Previous</a></li>
+            {% if next %}
+            <li><a class="tile" rel="next" href="{{ root }}{{ next.path }}"><small>Next comic</small> {{ next.title }}</a></li>
             {% endif %}
-            {% if random_slug %}
-            <li><a id="nav-random" href="/comics/{{ random_slug }}.html?focus=random">Random</a></li>
+            {% if previous %}
+            <li><a class="tile" rel="prev" href="{{ root }}{{ previous.path }}"><small>Previous comic</small> {{ previous.title }}</a></li>
             {% endif %}
-            {% if next_slug %}
-            <li><a id="nav-next" href="/comics/{{ next_slug }}.html?focus=next">Next</a></li>
-            {% endif %}
+            <li><a class="tile" href="{{ root }}{{ random.path }}"><small>Random comic</small> {{ random.title }}</a></li>
         </ul>
     </nav>
 
-    <script>
-        // Simple focus management for screen-reader efficiency
-        window.addEventListener('DOMContentLoaded', () => {
-            const params = new URLSearchParams(window.location.search);
-            const focus = params.get('focus');
-            
-            let target;
-            if (focus === 'random') {
-                target = document.getElementById('nav-random');
-            } else if (focus === 'next') {
-                target = document.getElementById('nav-next');
-            } else {
-                // Default to previous for back-navigation efficiency
-                target = document.getElementById('nav-prev');
-            }
-            
-            if (target) {
-                target.focus();
-            }
-        });
-    </script>
+    <div>
+    {% if comic.panels %}
+    <h2 id="looks">What it looks like</h2>
+    <p>{{ comic.description }}</p>
 
-    <section id="transcript" aria-labelledby="transcript-heading">
-        <h2 id="transcript-heading">Comic Script</h2>
-        <div class="transcript-box">
-            {{ comic.comic_text if comic.comic_text else "No transcript available yet." }}
-        </div>
-        {% if comic.text_diagnostics_url %}
-        <p class="section-link-row">
-            <a href="{{ comic.text_diagnostics_url }}">Text diagnostics</a>
-        </p>
+    <h2 id="why">Why it’s funny</h2>
+    <p>{{ comic.explanation }}</p>
+
+    {% if comic.uncertain %}
+    <h2 id="unsure">What the AI was unsure of</h2>
+    <ul>
+        {% for item in comic.uncertain %}
+        <li>{{ item }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% endif %}
+
+    </div>
+    </div>
+
+    <div class="about-page">
+        {% if cast %}
+        <p>More comics with: {% for character in cast %}<a href="{{ root }}{{ character.path }}">{{ character.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}.</p>
         {% endif %}
-    </section>
-
-    {% if comic.votey_text %}
-    <section id="votey-text" aria-labelledby="votey-heading">
-        <h2 id="votey-heading">Votey (Bonus Panel)</h2>
-        <p>{{ comic.votey_text }}</p>
-        <p class="comic-meta">The "votey" is a hidden bonus panel that appears when you click the red button on the original site.</p>
-    </section>
-    {% endif %}
-
-    {% if comic.hover_text and not is_date(comic.hover_text) %}
-    <section id="hover-text" aria-labelledby="hover-heading">
-        <h2 id="hover-heading">Hover Text</h2>
-        <p>{{ comic.hover_text }}</p>
-    </section>
-    {% endif %}
-
-    {% if comic.description %}
-    <section id="ai-description" aria-labelledby="ai-heading">
-        <h2 id="ai-heading">Visual Description</h2>
-        <p>{{ comic.description }}</p>
-    </section>
-    {% endif %}
-
-    <p style="margin-top: 2rem;">
-        <a href="https://www.smbc-comics.com/comic/{{ comic.slug }}">View original comic on smbc-comics.com</a>
-    </p>
+        {% if comic.panels %}
+        <p>Written by {{ comic.model }}, an AI model, and not checked by a person. <a href="{{ issues }}?title={{ ('Mistake in ' ~ comic.slug)|urlencode }}">Report a mistake</a>.</p>
+        {% endif %}
+        <p><a href="{{ comic.url }}">See the original comic on smbc-comics.com</a></p>
+    </div>
 </article>
 {% endblock %}

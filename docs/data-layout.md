@@ -4,7 +4,7 @@
 
 The scraper uses three top-level working directories by default:
 
-- `out\` for exports and incremental state
+- `out\` for exports and transcripts
 - `data\` for raw HTML and images
 - `.cache\` for cached HTTP responses
 
@@ -23,19 +23,6 @@ Typical files:
 - `out\smbc_ground_truth.parquet`
 - `out\smbc_wiki.csv`
 - `out\ohnorobot.csv`
-- `out\smbc_openrouter_vision.csv`
-
-Incremental official-site updates also use:
-
-- `out\smbc_ground_truth_state.json`
-
-That state file stores a single integer field:
-
-```json
-{
-  "last_scraped_id": 7645
-}
-```
 
 ## Raw HTML
 
@@ -52,8 +39,7 @@ Official-site images are saved under:
 - `data\images\YYYY\MM\DD\<slug>-votey.<ext>`
 - `data\images\misc\<slug>-main.<ext>` when a date cannot be inferred
 
-The `ocr` command walks `data\images\...` recursively and keeps the relative
-image path in its output rows.
+The bonus panel is called the "votey". About 20 posts, mostly book news, have none.
 
 ## `ComicRow` schema
 
@@ -67,25 +53,31 @@ Most exports share the `ComicRow` columns below.
 | `hover_text` | No | Hover text from the main panel |
 | `votey_text` | No | Bonus panel text or transcript |
 | `date` | No | Publication date |
-| `page_title` | No | HTML page title |
+| `page_title` | No | Comic title from the archive page, or the HTML page title for other sources |
 | `source` | Yes | Source label such as `smbc`, `smbc-wiki`, or `ohnorobot` |
 | `transcript_quality` | No | Source-specific transcript quality flag |
 
 Rows are sorted chronologically when possible, then by slug and URL, to keep
 exports stable across reruns.
 
-## OCR output schema
+## Transcripts
 
-The `ocr` command writes richer image-level rows with fields like:
+`out\runs\<name>\transcripts.jsonl`, or `out\transcripts\<model>-<effort>.jsonl` for
+experiments, has one JSON object per comic. For flat tables, see [Dataset](dataset.md). If a slug
+appears twice, the later line counts.
 
-- `image_kind`
-- `image_path`
-- `provider`
-- `model`
-- `ocr_text`
-- `short_description`
-- `accessibility_description`
-- token usage columns
+| Field | Meaning |
+| --- | --- |
+| `slug` | Joins to `ComicRow` |
+| `model`, `effort`, `prompt_version`, `created_at` | Where it came from |
+| `has_votey` | Whether a bonus panel image was sent |
+| `cost_usd`, `prompt_tokens`, `completion_tokens` | What it cost |
+| `transcript.characters` | `name` and `look` of each character |
+| `transcript.panels`, `transcript.votey_panels` | `action`, and `lines` with `kind`, `speaker`, `text` |
+| `transcript.description`, `transcript.explanation` | Prose |
+| `transcript.uncertain` | What the model was unsure of |
 
-That output is image-centric rather than comic-centric, so a single comic can
-produce multiple rows when both main and votey images exist.
+`kind` is `speech`, `thought`, `caption`, `sign` or `sound`.
+
+`out\smbc_vision_variants.csv` is the abandoned Gemini pass from March 2026. Nothing
+reads it any more.

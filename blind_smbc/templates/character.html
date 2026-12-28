@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ character.name }} in SMBC comics: {{ character.comics|length }} transcripts{% endblock %}
+{% block description %}Transcripts of {{ character.comics|length }} Saturday Morning Breakfast Cereal comics with {{ character.name }}.{% endblock %}
+{% block crumbs %}{{ ui.crumbs(root, [("Characters", "characters.html")], character.name) }}{% endblock %}
+{% block content %}
+<h1>{{ character.name }}</h1>
+<p class="lead">{{ character.comics|length }} comics, newest first.</p>
+{% for year, comics in character.comics|groupby("date.year")|reverse %}
+<h2>{{ year }}</h2>
+{{ ui.comic_list(comics, root, "columns") }}
+{% endfor %}
+{% endblock %}

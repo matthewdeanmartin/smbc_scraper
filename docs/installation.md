@@ -36,25 +36,7 @@ make test
 `save_comics()` attempts Parquet output when `pyarrow` is available. If it is
 missing, CSV and XLSX exports still succeed and the scraper logs a warning.
 
-### OCR and accessibility descriptions
+### Transcription
 
-The `ocr` command requires `OPENROUTER_API_KEY`.
-
-```powershell
-$env:OPENROUTER_API_KEY = "..."
-uv run smbc-scrape ocr --data-dir data --output-dir out
-```
-
-The default model is `google/gemini-2.5-flash-lite`, and OCR operates on images
-already saved under `data\images\...`.
-
-## Docs tooling
-
-This repo now includes MkDocs and Read the Docs-friendly configuration:
-
-```powershell
-make docs-build
-make docs-serve
-make format-md
-make spellcheck
-```
+The `transcribe` command requires `OPENROUTER_API_KEY`, set in the environment or in
+`.env`. See [Transcription](transcription.md).

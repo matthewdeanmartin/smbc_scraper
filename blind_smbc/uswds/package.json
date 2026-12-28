@@ -1,0 +1,14 @@
+{
+  "name": "blind-smbc-styles",
+  "private": true,
+  "description": "Builds ../static/site.css. Only needed when styles change: make web-css.",
+  "scripts": {
+    "build": "sass --style=compressed --no-source-map --quiet-deps --load-path=node_modules/@uswds/uswds/packages site.scss ../static/site.css"
+  },
+  "dependencies": {
+    "@uswds/uswds": "3.14.0"
+  },
+  "devDependencies": {
+    "sass-embedded": "2.3.0"
+  }
+}

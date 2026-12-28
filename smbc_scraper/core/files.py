@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
-from typing import Optional
 from urllib.parse import urlparse
 
 from loguru import logger
@@ -13,7 +13,7 @@ from smbc_scraper.models import ComicRow
 
 def get_image_path(
     base_dir: Path, comic_row: ComicRow, image_url: str, is_votey: bool = False
-) -> Optional[Path]:
+) -> Path:
     """
     Constructs a structured path for saving a comic image.
     e.g., /base/images/2025/09/13/2025-09-13-main.png
@@ -66,3 +66,29 @@ def get_html_path(base_dir: Path, comic_row: ComicRow) -> Path:
         / f"{comic_row.date.day:02d}"
         / f"{comic_row.slug}.html"
     )
+
+
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
+
+
+def index_images(data_dir: Path) -> dict[tuple[str, str], Path]:
+    """Map (slug, "main" or "votey") to the image already on disk."""
+    index: dict[tuple[str, str], Path] = {}
+    for path in sorted((data_dir / "images").rglob("*")):
+        slug, _, kind = path.stem.rpartition("-")
+        if slug and kind in {"main", "votey"} and path.suffix.lower() in IMAGE_SUFFIXES:
+            index[slug, kind] = path
+    return index
+
+
+def index_html(data_dir: Path) -> dict[str, Path]:
+    """Map slug to the saved HTML page."""
+    return {path.stem: path for path in sorted((data_dir / "html").rglob("*.html"))}
+
+
+def write_bytes_atomic(path: Path, content: bytes) -> None:
+    """Write via a sibling temp file so an interrupted run leaves no partial file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_name(path.name + ".tmp")
+    temp.write_bytes(content)
+    os.replace(temp, path)

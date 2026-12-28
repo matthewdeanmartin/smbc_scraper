@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}SMBC comics from {{ year.year }}: transcripts{% endblock %}
+{% block description %}Transcripts of {{ year.comics|length }} Saturday Morning Breakfast Cereal comics from {{ year.year }}, by month.{% endblock %}
+{% block crumbs %}{{ ui.crumbs(root, [("Archive", "archive.html")], year.year) }}{% endblock %}
+{% block content %}
+<h1>{{ year.year }}</h1>
+<p class="lead">{{ year.comics|length }} comics, newest first. Each month is a heading.</p>
+{% for month, comics in months %}
+<h2>{{ month }}</h2>
+{{ ui.comic_list(comics, root, "columns") }}
+{% endfor %}
+<nav class="comic-nav" aria-label="Other years">
+    <ul>
+        {% if newer %}
+        <li><a class="tile" href="{{ root }}{{ newer.path }}"><small>Later</small> {{ newer.year }}</a></li>
+        {% endif %}
+        {% if older %}
+        <li><a class="tile" href="{{ root }}{{ older.path }}"><small>Earlier</small> {{ older.year }}</a></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endblock %}

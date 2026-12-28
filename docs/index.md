@@ -5,14 +5,10 @@ from the official site and adjacent community sources.
 
 The current CLI supports:
 
-- `smbc` for a fixed legacy ID range from `smbc-comics.com`
-- `smbc-all` for the full archive plus image downloads
-- `smbc-update` for incremental refreshes using
-  `out\smbc_ground_truth_state.json`
-- `smbc-images` for backfilling images from an existing metadata export
+- `sync` to mirror every page, comic image and bonus panel from `smbc-comics.com`
+- `transcribe` to turn the images into scripts, descriptions and explanations
 - `wiki` for transcript scraping from `smbc-wiki.com`
 - `ohnorobot` for transcript snippets driven by existing exports
-- `ocr` for OCR and accessibility descriptions over saved images
 
 The main outputs live in:
 
@@ -23,19 +19,19 @@ The main outputs live in:
 
 ## Quick start
 
-```powershell
+```bash
 uv sync
-uv run smbc-scrape --help
-uv run smbc-scrape smbc-update
+uv run smbc-scrape sync
 ```
 
-If you want OCR or accessibility descriptions, set `OPENROUTER_API_KEY` first
-and run `uv run smbc-scrape ocr`.
+To transcribe, set `OPENROUTER_API_KEY` first. See [Transcription](transcription.md).
 
 ## Documentation map
 
 - [Installation](installation.md) covers prerequisites and local setup.
 - [Usage](usage.md) walks through each command and common workflows.
+- [Transcription](transcription.md) explains the reading styles, costs and model
+  choice.
 - [Data layout](data-layout.md) documents outputs, filenames, and schemas.
 - [Contributing](contributing.md) covers checks, docs tooling, and PR hygiene.
 - [Prior art](PRIOR_ART.md) preserves and expands the project's existing link

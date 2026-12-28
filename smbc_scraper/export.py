@@ -11,6 +11,7 @@ import pandas as pd
 from loguru import logger
 from rich.console import Console
 
+from smbc_scraper.core.files import write_bytes_atomic
 from smbc_scraper.models import ComicRow
 
 console = Console()
@@ -95,7 +96,9 @@ def save_comics(
         # Save to CSV
         if "csv" in formats:
             csv_path = base_path.with_suffix(".csv")
-            df.to_csv(csv_path, index=False, encoding="utf-8")
+            write_bytes_atomic(
+                csv_path, df.to_csv(index=False, lineterminator="\n").encode("utf-8")
+            )
             logger.info(f"Saved {len(df)} rows to {csv_path}")
 
         # Save to XLSX

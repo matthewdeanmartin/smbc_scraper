@@ -1,0 +1,433 @@
+// The site's one stylesheet: selected USWDS packages with our theme, then our own
+// layout. The site uses no USWDS JavaScript, so avoid components that need it.
+@use "uswds-core" with (
+  $theme-show-compile-warnings: false,
+  $theme-show-notifications: false,
+  $theme-font-path: "fonts",
+  $theme-image-path: "img",
+  $theme-font-type-serif: false,
+  $theme-font-type-mono: false,
+  $theme-font-type-sans: "public-sans",
+  $theme-font-role-ui: "sans",
+  $theme-font-role-heading: "sans",
+  $theme-font-role-body: "sans",
+  $theme-font-weight-light: false,
+  $theme-font-weight-heavy: 800,
+  $theme-color-primary-lighter: "violet-10",
+  $theme-color-primary-light: "violet-30",
+  $theme-color-primary: "violet-60v",
+  $theme-color-primary-dark: "violet-70v",
+  $theme-color-primary-darker: "violet-80",
+  $theme-link-color: "primary",
+  $theme-link-visited-color: "violet-80",
+  $theme-link-hover-color: "primary-dark",
+  $theme-link-active-color: "primary-darker",
+  $theme-focus-color: "magenta-50v",
+  $theme-focus-width: 0.5,
+  $theme-global-content-styles: true,
+  $theme-global-link-styles: true,
+  $theme-global-paragraph-styles: true
+);
+@forward "uswds-fonts";
+@forward "uswds-global";
+@forward "usa-skipnav";
+@forward "usa-breadcrumb";
+@forward "usa-button";
+@forward "usa-input";
+@forward "usa-label";
+@forward "usa-search";
+@forward "usa-collection";
+
+@use "uswds-core" as *;
+
+:root {
+  color-scheme: light dark;
+  --page: #{color("violet-warm-5")};
+  --surface: #{color("white")};
+  --ink: #{color("ink")};
+  --muted: #{color("base-dark")};
+  --line: #{color("ink")};
+  --soft-line: #{color("base-lighter")};
+  --link: #{color("violet-60v")};
+  --link-hover: #{color("violet-70v")};
+  --visited: #{color("violet-80")};
+  --caption: #{color("gold-10v")};
+  --band: #{color("violet-80")};
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #{color("gray-90")};
+    --surface: #{color("gray-80")};
+    --ink: #{color("gray-5")};
+    --muted: #{color("gray-20")};
+    --line: #{color("gray-30")};
+    --soft-line: #{color("gray-60")};
+    --link: #{color("violet-20v")};
+    --link-hover: #{color("violet-10v")};
+    --visited: #{color("violet-warm-20")};
+    --caption: #{color("gold-70")};
+    --band: #{color("violet-90")};
+  }
+}
+
+html {
+  // Respect the reader's own text size.
+  font-size: 100%;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+
+  &:focus {
+    outline: 0;
+  }
+}
+
+.wrap {
+  margin: 0 auto;
+  max-width: 68rem;
+  padding: 0 units(2);
+  width: 100%;
+}
+
+a {
+  color: var(--link);
+
+  &:visited {
+    color: var(--visited);
+  }
+
+  &:hover,
+  &:active {
+    color: var(--link-hover);
+  }
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  margin: units(3) 0 units(1);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin: units(5) 0 units(1.5);
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin: units(3) 0 units(1);
+}
+
+p,
+li {
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+main.wrap {
+  padding-bottom: units(8);
+}
+
+// Two columns on wide screens. The source order is the reading order: what goes in
+// the side column sits between the first and last parts, where it makes sense aloud.
+@include at-media("desktop") {
+  .split {
+    column-gap: units(6);
+    display: grid;
+    grid-template-columns: minmax(0, 46rem) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+
+    > .side {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+
+    > :not(.side) {
+      grid-column: 1;
+    }
+  }
+
+  .split .comic-nav {
+    align-self: start;
+    margin-top: units(5);
+    position: sticky;
+    top: units(3);
+
+    ul {
+      grid-template-columns: 1fr;
+      margin-top: 0;
+    }
+  }
+}
+
+.lead {
+  font-size: 1.25rem;
+}
+
+.meta {
+  color: var(--muted);
+  margin: 0 0 units(2);
+}
+
+// Header
+
+.site-header {
+  background: var(--band);
+  color: color("white");
+
+  .wrap {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 units(4);
+    justify-content: space-between;
+  }
+
+  a,
+  a:visited {
+    color: color("white");
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+}
+
+.site-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0;
+  padding: units(2) 0;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav a {
+  border-bottom: 4px solid transparent;
+  display: block;
+  font-weight: 700;
+  padding: units(1.5) units(1.5) units(1);
+  padding-top: calc(#{units(1)} + 4px);
+
+  &[aria-current="page"] {
+    border-color: color("gold-20v");
+  }
+}
+
+.site-nav ul {
+  margin: 0 units(-1.5);
+}
+
+.site-nav li,
+.tiles li,
+.comic-nav li {
+  margin: 0;
+  max-width: none;
+}
+
+.usa-breadcrumb {
+  background: transparent;
+  color: var(--ink);
+  padding: units(2) 0 0;
+
+  .usa-breadcrumb__link,
+  .usa-breadcrumb__link:visited {
+    color: var(--link);
+  }
+}
+
+// Comics
+
+.panel {
+  background: var(--surface);
+  border: 3px solid var(--line);
+  margin: 0 0 units(1.5);
+  max-width: 46rem;
+  padding: units(2) units(2.5);
+
+  p {
+    margin: 0;
+  }
+
+  p + p {
+    margin-top: units(1);
+  }
+}
+
+.script {
+  font-size: 1.125rem;
+}
+
+.action {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.caption {
+  background: var(--caption);
+  margin-left: units(-1) !important;
+  padding: units(0.5) units(1);
+  width: fit-content;
+}
+
+.comic-nav ul,
+.tiles {
+  display: grid;
+  gap: units(1.5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  list-style: none;
+  margin: units(2) 0;
+  max-width: 46rem;
+  padding: 0;
+}
+
+.tiles {
+  max-width: none;
+}
+
+.tile {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  display: block;
+  font-weight: 700;
+  height: 100%;
+  padding: units(1.5) units(2);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  small {
+    color: var(--muted);
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 400;
+  }
+}
+
+.comic-nav {
+  margin-top: units(4);
+}
+
+.about-page {
+  border-top: 1px solid var(--soft-line);
+  color: var(--muted);
+  margin-top: units(6);
+  padding-top: units(2);
+}
+
+.comic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    border-top: 1px solid var(--soft-line);
+    max-width: none;
+    padding: units(1) 0;
+  }
+
+  time {
+    color: var(--muted);
+  }
+}
+
+@include at-media("tablet") {
+  .comic-list.columns {
+    column-gap: units(5);
+    columns: 2;
+
+    li {
+      break-inside: avoid;
+    }
+  }
+}
+
+.jump ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: units(0.5) units(2.5);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// Search
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: units(1);
+  max-width: 40rem;
+
+  label {
+    flex-basis: 100%;
+    font-weight: 700;
+    margin: 0;
+    max-width: none;
+  }
+
+  .usa-input {
+    background: var(--surface);
+    border-color: var(--line);
+    color: var(--ink);
+    border: 2px solid var(--line);
+    flex: 1 1 12rem;
+    height: 2.75rem;
+    margin: 0;
+    max-width: none;
+  }
+
+  .usa-button {
+    height: 2.75rem;
+    margin: 0;
+  }
+}
+
+.site-footer {
+  border-top: 3px solid var(--line);
+  padding: units(3) 0;
+
+  p {
+    margin: 0 0 units(1);
+  }
+}
+
+@media print {
+  .site-header,
+  .usa-breadcrumb,
+  .comic-nav,
+  .site-footer {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .site-nav a[aria-current="page"] {
+    border-color: Highlight;
+  }
+}

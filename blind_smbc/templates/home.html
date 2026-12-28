@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}SMBC for the Blind: Saturday Morning Breakfast Cereal as text{% endblock %}
+{% block description %}Every Saturday Morning Breakfast Cereal comic as a script you can listen to, with picture descriptions and joke explanations. {{ "{:,}".format(total) }} comics for screen readers.{% endblock %}
+
+{% block content %}
+<h1>Every SMBC comic, in words</h1>
+<p class="lead">Scripts of {{ "{:,}".format(total) }} <i>Saturday Morning Breakfast Cereal</i> comics by Zach Weinersmith, for people who use screen readers. If a joke doesn’t land, each page also describes the pictures and explains it.</p>
+
+{{ ui.search_form(root, "home-search") }}
+<script>
+    // With JavaScript, use this site's own search page.
+    const homeSearch = document.getElementById('home-search');
+    homeSearch.action = 'search.html';
+    homeSearch.elements.sites.remove();
+</script>
+
+<div class="split">
+<div>
+<h2>Latest comic: <a href="{{ latest.path }}">{{ latest.title }}</a></h2>
+<p class="meta">{{ ui.when(latest) }}</p>
+{% if latest.panels %}
+{{ ui.script(latest.panels) }}
+<p><a href="{{ latest.path }}">Bonus panel, description and explanation of {{ latest.title }}</a></p>
+{% endif %}
+
+</div>
+<div class="side">
+<h2>Recent comics</h2>
+{{ ui.comic_list(recent, root) }}
+</div>
+</div>
+
+<h2>Browse by character</h2>
+<ul class="tiles">
+    {% for character in top_cast %}
+    <li><a class="tile" href="{{ character.path }}">{{ character.name }} <small>{{ character.comics|length }} comics</small></a></li>
+    {% endfor %}
+</ul>
+<p><a href="characters.html">All characters</a></p>
+
+<h2>Browse by year</h2>
+<nav class="jump" aria-label="Years">
+    <ul>
+        {% for year in years %}
+        <li><a href="{{ year.path }}">{{ year.year }}</a></li>
+        {% endfor %}
+    </ul>
+</nav>
+{% endblock %}

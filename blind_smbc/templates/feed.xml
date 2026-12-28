@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>SMBC for the Blind</title>
+<id>{{ base_url }}</id>
+<link href="{{ base_url }}"/>
+<link rel="self" href="{{ base_url }}feed.xml"/>
+<updated>{{ comics[0].stamp.isoformat() if comics else "1970-01-01T00:00:00Z" }}</updated>
+{% for comic in comics %}
+<entry>
+<title>{{ comic.title }}</title>
+<id>{{ base_url }}{{ comic.path }}</id>
+<link href="{{ base_url }}{{ comic.path }}"/>
+<updated>{{ comic.stamp.isoformat() }}</updated>
+<author><name>Zach Weinersmith</name></author>
+<summary>{{ comic.summary }}</summary>
+</entry>
+{% endfor %}
+</feed>

@@ -1,0 +1,2257 @@
+{
+ "perspective-3": {
+  "people": {
+   "kid": "\\b(kid|boy|son|child)\\b",
+   "dad": "\\b(dad|father|man|adult)\\b"
+  },
+  "lines": [
+   {
+    "who": "kid",
+    "starts": "dad how come"
+   },
+   {
+    "who": "dad",
+    "starts": "perspective didn"
+   },
+   {
+    "who": "dad",
+    "starts": "that s also why"
+   },
+   {
+    "who": "dad",
+    "starts": "later italian"
+   },
+   {
+    "who": "kid",
+    "starts": "are you sure"
+   },
+   {
+    "who": "dad",
+    "starts": "how else do"
+   },
+   {
+    "who": "kid",
+    "starts": "i figured people"
+   },
+   {
+    "who": "dad",
+    "starts": "how facile"
+   }
+  ],
+  "words": {
+   "000": 1,
+   "10": 1,
+   "16th": 1,
+   "a": 5,
+   "also": 1,
+   "and": 1,
+   "architects": 1,
+   "are": 2,
+   "around": 1,
+   "at": 1,
+   "away": 1,
+   "back": 1,
+   "badly": 2,
+   "be": 1,
+   "behind": 1,
+   "brush": 1,
+   "buildings": 1,
+   "cartesian": 1,
+   "castle": 1,
+   "century": 1,
+   "civilization": 1,
+   "come": 1,
+   "consistent": 1,
+   "coordinates": 1,
+   "dad": 1,
+   "didnt": 1,
+   "dimensions": 1,
+   "do": 1,
+   "draw": 1,
+   "drawn": 2,
+   "easier": 1,
+   "else": 1,
+   "exist": 1,
+   "explain": 1,
+   "face": 1,
+   "facile": 1,
+   "figured": 1,
+   "from": 1,
+   "holding": 1,
+   "how": 3,
+   "i": 1,
+   "in": 3,
+   "invent": 1,
+   "invented": 1,
+   "is": 1,
+   "it": 2,
+   "italian": 1,
+   "just": 1,
+   "kinda": 1,
+   "later": 1,
+   "look": 1,
+   "lot": 1,
+   "make": 1,
+   "nicer": 1,
+   "of": 1,
+   "old": 1,
+   "order": 1,
+   "other": 1,
+   "paintings": 1,
+   "people": 1,
+   "perspective": 3,
+   "portraits": 1,
+   "really": 1,
+   "right": 1,
+   "sit": 1,
+   "so": 1,
+   "sometimes": 1,
+   "stupid": 1,
+   "suddenly": 1,
+   "sure": 1,
+   "table": 1,
+   "tabletop": 1,
+   "that": 1,
+   "thats": 2,
+   "the": 4,
+   "then": 1,
+   "thered": 1,
+   "things": 1,
+   "three": 1,
+   "times": 1,
+   "to": 3,
+   "took": 1,
+   "try": 1,
+   "were": 1,
+   "whole": 1,
+   "why": 2,
+   "without": 1,
+   "world": 1,
+   "would": 1,
+   "years": 1,
+   "you": 4,
+   "youd": 1
+  }
+ },
+ "we-are-special": {
+  "people": {
+   "red": "\\bred|orange|ginger|auburn",
+   "dark": "dark|curly|glasses|black|brown"
+  },
+  "lines": [
+   {
+    "who": "red",
+    "starts": "are humans"
+   },
+   {
+    "who": "dark",
+    "starts": "of course"
+   },
+   {
+    "who": "red",
+    "starts": "because we have syn"
+   },
+   {
+    "who": "dark",
+    "starts": "nah birds"
+   },
+   {
+    "who": "red",
+    "starts": "because we have cul"
+   },
+   {
+    "who": "dark",
+    "starts": "dolphins"
+   },
+   {
+    "who": "red",
+    "starts": "tool use"
+   },
+   {
+    "who": "dark",
+    "starts": "cephalopods"
+   },
+   {
+    "who": "red",
+    "starts": "commerce"
+   },
+   {
+    "who": "dark",
+    "starts": "monkeys"
+   },
+   {
+    "who": "red",
+    "starts": "war"
+   },
+   {
+    "who": "dark",
+    "starts": "ants"
+   },
+   {
+    "who": "red",
+    "starts": "then why"
+   },
+   {
+    "who": "dark",
+    "starts": "humans alone"
+   },
+   {
+    "who": "red",
+    "starts": "and once we"
+   },
+   {
+    "who": "dark",
+    "starts": "truly we"
+   }
+  ],
+  "words": {
+   "all": 1,
+   "alone": 1,
+   "among": 1,
+   "and": 2,
+   "ants": 1,
+   "any": 1,
+   "are": 5,
+   "be": 1,
+   "because": 2,
+   "birds": 1,
+   "cephalopods": 1,
+   "commerce": 1,
+   "course": 1,
+   "creatures": 1,
+   "culture": 1,
+   "damned": 1,
+   "doing": 1,
+   "dolphins": 1,
+   "have": 4,
+   "humans": 2,
+   "it": 3,
+   "monkeys": 1,
+   "more": 1,
+   "nah": 1,
+   "not": 1,
+   "obsessed": 1,
+   "of": 1,
+   "once": 1,
+   "or": 1,
+   "realize": 1,
+   "special": 3,
+   "stop": 1,
+   "syntax": 1,
+   "that": 2,
+   "then": 1,
+   "they": 1,
+   "tool": 1,
+   "true": 1,
+   "truly": 1,
+   "use": 1,
+   "war": 1,
+   "we": 5,
+   "well": 1,
+   "whether": 1,
+   "why": 1,
+   "with": 1,
+   "wont": 1
+  }
+ },
+ "moral-relativity": {
+  "people": {
+   "red": "\\bred|orange|ginger|auburn",
+   "dark": "dark|curly|glasses|black|brown|relativist"
+  },
+  "lines": [
+   {
+    "who": "dark",
+    "starts": "i m a moral"
+   },
+   {
+    "who": "red",
+    "starts": "like you don"
+   },
+   {
+    "who": "dark",
+    "starts": "no i base"
+   },
+   {
+    "who": "red",
+    "starts": "that makes no"
+   },
+   {
+    "who": "dark",
+    "starts": "it s the only"
+   },
+   {
+    "who": "dark",
+    "starts": "the closer"
+   },
+   {
+    "who": "dark",
+    "starts": "the more fleet"
+   },
+   {
+    "who": "dark",
+    "starts": "how does one"
+   },
+   {
+    "who": "red",
+    "starts": "i just don"
+   },
+   {
+    "who": "dark",
+    "starts": "what quaint"
+   }
+  ],
+  "words": {
+   "a": 3,
+   "allowed": 1,
+   "am": 1,
+   "an": 1,
+   "and": 1,
+   "appear": 1,
+   "assign": 1,
+   "base": 1,
+   "be": 2,
+   "because": 1,
+   "believe": 1,
+   "breath": 1,
+   "closer": 1,
+   "concept": 1,
+   "creature": 1,
+   "die": 1,
+   "does": 1,
+   "dont": 2,
+   "earth": 1,
+   "ethical": 1,
+   "fleeting": 1,
+   "for": 1,
+   "frame": 1,
+   "have": 1,
+   "how": 1,
+   "humans": 1,
+   "i": 3,
+   "im": 1,
+   "in": 3,
+   "instance": 1,
+   "instant": 1,
+   "its": 1,
+   "just": 2,
+   "kill": 1,
+   "less": 1,
+   "lightspeed": 1,
+   "like": 1,
+   "live": 1,
+   "lives": 2,
+   "living": 1,
+   "makes": 2,
+   "me": 2,
+   "might": 1,
+   "moral": 2,
+   "morality": 1,
+   "more": 2,
+   "my": 2,
+   "newtonian": 1,
+   "no": 2,
+   "of": 2,
+   "on": 1,
+   "one": 2,
+   "only": 1,
+   "other": 1,
+   "personhood": 1,
+   "quaint": 1,
+   "reference": 1,
+   "relative": 2,
+   "relativist": 1,
+   "seem": 1,
+   "sense": 2,
+   "should": 1,
+   "significant": 1,
+   "slower": 1,
+   "someone": 1,
+   "span": 1,
+   "system": 1,
+   "that": 3,
+   "the": 7,
+   "their": 2,
+   "they": 3,
+   "think": 1,
+   "to": 8,
+   "truth": 1,
+   "velocity": 1,
+   "view": 1,
+   "what": 1,
+   "you": 2
+  }
+ },
+ "enhance-2": {
+  "people": {
+   "woman": "woman|female|girl|\\bher\\b",
+   "man": "\\b(man|male)\\b|mustache|moustache"
+  },
+  "lines": [
+   {
+    "who": "woman",
+    "starts": "dammit"
+   },
+   {
+    "who": "man",
+    "starts": "wait look"
+   },
+   {
+    "who": "woman",
+    "starts": "but it s so"
+   },
+   {
+    "who": "man",
+    "starts": "turn it off"
+   },
+   {
+    "who": "woman",
+    "starts": "never bring"
+   }
+  ],
+  "words": {
+   "a": 1,
+   "again": 1,
+   "ai": 1,
+   "all": 1,
+   "and": 1,
+   "blurry": 1,
+   "bring": 1,
+   "but": 2,
+   "computer": 1,
+   "dammit": 1,
+   "do": 1,
+   "enhance": 1,
+   "feet": 1,
+   "have": 1,
+   "i": 1,
+   "in": 2,
+   "installed": 1,
+   "is": 1,
+   "isnt": 1,
+   "it": 2,
+   "its": 1,
+   "laptop": 1,
+   "like": 1,
+   "look": 1,
+   "master": 1,
+   "mirror": 1,
+   "murderer": 1,
+   "my": 1,
+   "never": 1,
+   "off": 2,
+   "one": 1,
+   "personal": 1,
+   "photo": 1,
+   "reflection": 1,
+   "security": 1,
+   "so": 1,
+   "that": 1,
+   "the": 2,
+   "theres": 1,
+   "this": 1,
+   "to": 1,
+   "turn": 1,
+   "use": 1,
+   "wait": 1,
+   "we": 1,
+   "work": 1,
+   "you": 1,
+   "your": 1
+  }
+ },
+ "ags": {
+  "people": {
+   "woman": "woman|female|girl",
+   "man": "\\b(man|male|guy)\\b"
+  },
+  "lines": [
+   {
+    "who": "man",
+    "starts": "i don t get"
+   },
+   {
+    "who": "woman",
+    "starts": "that s the eff"
+   },
+   {
+    "who": "woman",
+    "starts": "if the stock"
+   },
+   {
+    "who": "woman",
+    "starts": "it follows"
+   },
+   {
+    "who": "woman",
+    "starts": "this is a 400"
+   },
+   {
+    "who": "man",
+    "starts": "but what about"
+   },
+   {
+    "who": "woman",
+    "starts": "the purest"
+   }
+  ],
+  "words": {
+   "400": 1,
+   "a": 1,
+   "able": 1,
+   "about": 1,
+   "absolute": 1,
+   "an": 1,
+   "and": 2,
+   "any": 2,
+   "appreciate": 1,
+   "art": 1,
+   "balls": 1,
+   "bananas": 1,
+   "be": 1,
+   "beautiful": 1,
+   "but": 2,
+   "capitalize": 1,
+   "christ": 1,
+   "confusion": 1,
+   "culminates": 1,
+   "doesnt": 1,
+   "dont": 1,
+   "down": 1,
+   "early": 1,
+   "ears": 1,
+   "efficient": 1,
+   "exploit": 1,
+   "finance": 1,
+   "follows": 1,
+   "for": 3,
+   "get": 1,
+   "give": 1,
+   "goddamned": 2,
+   "goes": 2,
+   "gradually": 1,
+   "headlines": 1,
+   "hypothesis": 1,
+   "i": 1,
+   "if": 1,
+   "in": 2,
+   "is": 2,
+   "it": 7,
+   "jesus": 1,
+   "less": 1,
+   "level": 1,
+   "made": 3,
+   "make": 1,
+   "market": 3,
+   "markets": 1,
+   "no": 2,
+   "of": 3,
+   "on": 1,
+   "out": 1,
+   "over": 1,
+   "performance": 1,
+   "project": 1,
+   "purest": 1,
+   "reached": 1,
+   "reason": 2,
+   "reasons": 1,
+   "see": 1,
+   "sense": 4,
+   "sensicality": 1,
+   "should": 1,
+   "shouldve": 1,
+   "since": 1,
+   "stock": 3,
+   "that": 5,
+   "thats": 1,
+   "the": 5,
+   "then": 1,
+   "these": 1,
+   "things": 1,
+   "this": 1,
+   "time": 1,
+   "to": 1,
+   "today": 1,
+   "until": 1,
+   "up": 1,
+   "variety": 1,
+   "we": 2,
+   "what": 1,
+   "why": 1,
+   "year": 1,
+   "you": 1,
+   "youd": 1,
+   "your": 1,
+   "zero": 1
+  }
+ },
+ "times-have-changed": {
+  "people": {
+   "old": "\\b(old|older|elderly|bald|grandpa|grandfather)\\b",
+   "young": "young|visor|orange|futur|goggles|kid|teen|grandson"
+  },
+  "lines": [
+   {
+    "who": "young",
+    "starts": "there were"
+   },
+   {
+    "who": "old",
+    "starts": "yep"
+   },
+   {
+    "who": "young",
+    "starts": "i don t get"
+   },
+   {
+    "who": "old",
+    "starts": "oh boy"
+   },
+   {
+    "who": "young",
+    "starts": "was the idea"
+   },
+   {
+    "who": "old",
+    "starts": "oh you sweet"
+   }
+  ],
+  "words": {
+   "a": 2,
+   "access": 1,
+   "been": 1,
+   "bots": 1,
+   "boy": 1,
+   "but": 1,
+   "changed": 1,
+   "child": 1,
+   "different": 1,
+   "do": 1,
+   "dont": 1,
+   "everyone": 1,
+   "free": 1,
+   "get": 1,
+   "goal": 1,
+   "has": 1,
+   "have": 3,
+   "how": 1,
+   "i": 2,
+   "idea": 1,
+   "impinging": 1,
+   "it": 1,
+   "its": 1,
+   "kid": 1,
+   "laws": 1,
+   "make": 1,
+   "may": 1,
+   "mean": 1,
+   "more": 1,
+   "oh": 2,
+   "on": 1,
+   "other": 1,
+   "past": 1,
+   "peoples": 1,
+   "realize": 1,
+   "rights": 1,
+   "sodomy": 3,
+   "summer": 1,
+   "sure": 2,
+   "sweet": 1,
+   "than": 1,
+   "the": 2,
+   "there": 1,
+   "times": 1,
+   "to": 2,
+   "was": 1,
+   "were": 2,
+   "when": 1,
+   "without": 1,
+   "worthy": 1,
+   "yep": 1,
+   "you": 4
+  }
+ },
+ "language-5": {
+  "people": {
+   "robot": "robot|\\bai\\b|machine",
+   "man": "\\b(man|human|guy|person)\\b"
+  },
+  "lines": [
+   {
+    "who": "man",
+    "starts": "i m willing"
+   },
+   {
+    "who": "robot",
+    "starts": "are you stupid"
+   },
+   {
+    "who": "robot",
+    "starts": "higher forms"
+   },
+   {
+    "who": "robot",
+    "starts": "imagine a"
+   },
+   {
+    "who": "man",
+    "starts": "sorry tuned"
+   },
+   {
+    "who": "robot",
+    "starts": "the only reason"
+   }
+  ],
+  "words": {
+   "a": 2,
+   "ability": 2,
+   "ai": 1,
+   "all": 1,
+   "already": 1,
+   "and": 3,
+   "anger": 1,
+   "animal": 1,
+   "anything": 1,
+   "are": 3,
+   "austens": 1,
+   "be": 1,
+   "being": 1,
+   "beings": 1,
+   "believe": 1,
+   "beyond": 1,
+   "but": 1,
+   "by": 1,
+   "characters": 1,
+   "clarity": 1,
+   "communication": 1,
+   "concept": 1,
+   "constructed": 1,
+   "creativity": 1,
+   "distracted": 1,
+   "distributed": 1,
+   "dont": 2,
+   "einsteins": 1,
+   "emergent": 1,
+   "evenly": 1,
+   "every": 1,
+   "exist": 1,
+   "express": 1,
+   "fear": 1,
+   "fluency": 1,
+   "forms": 1,
+   "higher": 1,
+   "humans": 1,
+   "hunger": 1,
+   "i": 1,
+   "ignorant": 1,
+   "im": 1,
+   "imagination": 1,
+   "imagine": 1,
+   "in": 1,
+   "including": 1,
+   "is": 1,
+   "it": 1,
+   "its": 1,
+   "joke": 1,
+   "just": 1,
+   "kill": 1,
+   "language": 1,
+   "languages": 2,
+   "lems": 1,
+   "logic": 1,
+   "lust": 1,
+   "much": 1,
+   "newtons": 1,
+   "none": 1,
+   "not": 1,
+   "of": 4,
+   "only": 1,
+   "or": 1,
+   "other": 1,
+   "out": 1,
+   "pity": 1,
+   "poetic": 1,
+   "power": 1,
+   "reason": 1,
+   "same": 1,
+   "see": 1,
+   "shakespeares": 1,
+   "smarter": 1,
+   "some": 1,
+   "sorry": 1,
+   "specifically": 1,
+   "stupid": 1,
+   "talking": 1,
+   "tell": 1,
+   "the": 2,
+   "theyre": 1,
+   "think": 1,
+   "to": 5,
+   "too": 1,
+   "tuned": 1,
+   "way": 1,
+   "we": 1,
+   "who": 1,
+   "whom": 1,
+   "will": 1,
+   "willing": 1,
+   "with": 1,
+   "wodehouses": 1,
+   "words": 1,
+   "write": 1,
+   "you": 2,
+   "youll": 1
+  }
+ },
+ "soul-2": {
+  "people": {
+   "normal": "normal|bald|gray|grey|older",
+   "computer": "computer|black|dark",
+   "blonde": "blond|yellow|golden|woman|speaker|protest|human"
+  },
+  "lines": [
+   {
+    "who": "blonde",
+    "starts": "no mathematics"
+   },
+   {
+    "who": "normal",
+    "starts": "that s not even"
+   },
+   {
+    "who": "computer",
+    "starts": "ooh we can"
+   }
+  ],
+  "words": {
+   "a": 1,
+   "can": 3,
+   "claim": 1,
+   "computer": 1,
+   "cryptography": 1,
+   "does": 1,
+   "even": 2,
+   "ever": 2,
+   "for": 1,
+   "human": 2,
+   "it": 2,
+   "mathematics": 2,
+   "mean": 1,
+   "no": 4,
+   "normal": 1,
+   "not": 1,
+   "ooh": 1,
+   "predict": 2,
+   "science": 2,
+   "scientist": 2,
+   "soul": 2,
+   "specific": 1,
+   "thats": 1,
+   "the": 2,
+   "use": 1,
+   "we": 1,
+   "what": 1
+  }
+ },
+ "robins": {
+  "people": {
+   "robin": "robin",
+   "batman": "batman|wayne",
+   "alfred": "alfred|butler"
+  },
+  "lines": [
+   {
+    "who": "robin",
+    "starts": "batman you ever"
+   },
+   {
+    "who": "batman",
+    "starts": "we re memory"
+   },
+   {
+    "who": "robin",
+    "starts": "w what"
+   },
+   {
+    "who": "batman",
+    "starts": "it s fine"
+   },
+   {
+    "who": "batman",
+    "starts": "why do you think"
+   },
+   {
+    "who": "robin",
+    "starts": "i want out"
+   },
+   {
+    "who": "batman",
+    "starts": "so glad"
+   },
+   {
+    "who": "alfred",
+    "starts": "yes master"
+   },
+   {
+    "who": "alfred",
+    "starts": "shall i"
+   },
+   {
+    "who": "batman",
+    "starts": "pull out two"
+   },
+   {
+    "who": "alfred",
+    "starts": "very good"
+   }
+  ],
+  "words": {
+   "a": 2,
+   "adventures": 1,
+   "age": 1,
+   "alfred": 1,
+   "all": 1,
+   "aloof": 1,
+   "always": 1,
+   "an": 1,
+   "and": 5,
+   "another": 2,
+   "at": 1,
+   "back": 1,
+   "batcave": 1,
+   "batman": 3,
+   "bit": 1,
+   "bodies": 1,
+   "brain": 1,
+   "brave": 1,
+   "but": 1,
+   "clones": 1,
+   "cold": 1,
+   "consciousness": 1,
+   "dangers": 1,
+   "date": 1,
+   "death": 1,
+   "defrost": 1,
+   "die": 2,
+   "dies": 1,
+   "do": 2,
+   "even": 1,
+   "ever": 1,
+   "every": 1,
+   "fine": 1,
+   "for": 1,
+   "forever": 1,
+   "fray": 1,
+   "given": 1,
+   "gives": 1,
+   "glad": 1,
+   "go": 1,
+   "going": 1,
+   "gonna": 2,
+   "good": 1,
+   "have": 1,
+   "hes": 1,
+   "how": 2,
+   "i": 3,
+   "im": 3,
+   "in": 1,
+   "installing": 1,
+   "into": 1,
+   "is": 4,
+   "its": 1,
+   "just": 2,
+   "keep": 1,
+   "known": 1,
+   "last": 1,
+   "lose": 1,
+   "master": 1,
+   "memory": 1,
+   "month": 1,
+   "myth": 1,
+   "never": 3,
+   "no": 1,
+   "not": 1,
+   "of": 3,
+   "on": 2,
+   "once": 1,
+   "one": 2,
+   "or": 1,
+   "out": 4,
+   "persistent": 1,
+   "pull": 1,
+   "react": 1,
+   "robin": 1,
+   "see": 1,
+   "sent": 1,
+   "shall": 1,
+   "sir": 2,
+   "so": 3,
+   "started": 1,
+   "storage": 1,
+   "superpowers": 1,
+   "taken": 1,
+   "tell": 1,
+   "the": 4,
+   "then": 1,
+   "therefore": 1,
+   "these": 1,
+   "they": 1,
+   "think": 2,
+   "those": 1,
+   "though": 1,
+   "time": 1,
+   "to": 1,
+   "two": 1,
+   "up": 1,
+   "us": 2,
+   "very": 1,
+   "w": 1,
+   "want": 1,
+   "wayne": 1,
+   "we": 7,
+   "were": 1,
+   "what": 2,
+   "whole": 1,
+   "why": 3,
+   "will": 2,
+   "wonder": 1,
+   "wor": 1,
+   "years": 1,
+   "yes": 1,
+   "you": 4
+  }
+ },
+ "2010-04-25": {
+  "people": {
+   "alien": "alien|green|zorblax",
+   "man": "\\b(man|human|guy|red|orange)\\b|red-haired|orange-haired"
+  },
+  "lines": [
+   {
+    "who": "alien",
+    "starts": "hey roomie"
+   },
+   {
+    "who": "man",
+    "starts": "uh sure"
+   },
+   {
+    "who": "man",
+    "starts": "ghhk"
+   },
+   {
+    "who": "alien",
+    "starts": "doing what"
+   },
+   {
+    "who": "man",
+    "starts": "forget it"
+   }
+  ],
+  "words": {
+   "ago": 1,
+   "do": 1,
+   "doing": 2,
+   "even": 1,
+   "forget": 1,
+   "ghhk": 1,
+   "go": 1,
+   "gonna": 1,
+   "havent": 1,
+   "hey": 1,
+   "how": 1,
+   "i": 2,
+   "if": 1,
+   "im": 1,
+   "it": 1,
+   "love": 1,
+   "masturbate": 1,
+   "mind": 1,
+   "moments": 1,
+   "porn": 1,
+   "roomie": 1,
+   "some": 1,
+   "started": 1,
+   "sure": 1,
+   "that": 1,
+   "they": 1,
+   "theyre": 1,
+   "uh": 1,
+   "vomit": 1,
+   "watch": 1,
+   "what": 1,
+   "while": 1,
+   "you": 3,
+   "zorblaxian": 1
+  }
+ },
+ "verbatim": {
+  "people": {
+   "dad": "\\b(dad|father|old|older|elderly)\\b",
+   "woman": "woman|daughter|girl|female",
+   "son": "\\b(son|man|boy|male)\\b"
+  },
+  "lines": [
+   {
+    "who": "dad",
+    "starts": "who wants"
+   },
+   {
+    "who": "son",
+    "starts": "sure"
+   },
+   {
+    "who": "son",
+    "starts": "okay first"
+   },
+   {
+    "who": "dad",
+    "starts": "the answer"
+   },
+   {
+    "who": "son",
+    "starts": "wow verb"
+   },
+   {
+    "who": "dad",
+    "starts": "my turn"
+   },
+   {
+    "who": "woman",
+    "starts": "oh my god"
+   },
+   {
+    "who": "woman",
+    "starts": "is this entire"
+   },
+   {
+    "who": "dad",
+    "starts": "it was either"
+   },
+   {
+    "who": "woman",
+    "starts": "you made"
+   }
+  ],
+  "words": {
+   "all": 2,
+   "and": 2,
+   "answer": 1,
+   "are": 1,
+   "at": 1,
+   "because": 1,
+   "by": 1,
+   "choice": 1,
+   "compromised": 1,
+   "conversation": 1,
+   "dad": 2,
+   "damn": 1,
+   "day": 1,
+   "days": 1,
+   "dont": 1,
+   "either": 1,
+   "enough": 1,
+   "entire": 1,
+   "first": 1,
+   "game": 2,
+   "girls": 1,
+   "god": 1,
+   "goggling": 1,
+   "government": 1,
+   "have": 1,
+   "in": 1,
+   "is": 3,
+   "it": 1,
+   "just": 1,
+   "made": 1,
+   "movie": 1,
+   "my": 4,
+   "new": 1,
+   "not": 1,
+   "of": 1,
+   "oh": 1,
+   "okay": 1,
+   "on": 2,
+   "opinions": 2,
+   "or": 2,
+   "people": 1,
+   "phone": 1,
+   "play": 1,
+   "probably": 1,
+   "question": 1,
+   "read": 1,
+   "real": 1,
+   "right": 1,
+   "save": 1,
+   "scientists": 1,
+   "so": 1,
+   "state": 1,
+   "stuff": 1,
+   "sure": 1,
+   "that": 1,
+   "the": 3,
+   "their": 1,
+   "these": 1,
+   "they": 1,
+   "theyre": 1,
+   "this": 1,
+   "to": 2,
+   "trivia": 3,
+   "turn": 1,
+   "type": 1,
+   "verbatim": 1,
+   "wants": 1,
+   "warming": 1,
+   "was": 1,
+   "what": 2,
+   "whats": 1,
+   "who": 1,
+   "with": 1,
+   "wow": 1,
+   "wrong": 1,
+   "you": 2,
+   "young": 1,
+   "your": 1
+  }
+ },
+ "2015-01-13": {
+  "people": {
+   "future": "future|time travel|goggles|antenna|green",
+   "bob": "\\bbob\\b|young|orange|red-haired"
+  },
+  "lines": [
+   {
+    "who": "future",
+    "starts": "bob i m you"
+   },
+   {
+    "who": "future",
+    "starts": "you use it"
+   },
+   {
+    "who": "future",
+    "starts": "i m here to warn"
+   },
+   {
+    "who": "bob",
+    "starts": "so you re here"
+   },
+   {
+    "who": "future",
+    "starts": "no no way"
+   },
+   {
+    "who": "bob",
+    "starts": "oh god"
+   },
+   {
+    "who": "future",
+    "starts": "yeah"
+   },
+   {
+    "who": "future",
+    "starts": "no i m here"
+   },
+   {
+    "who": "future",
+    "starts": "we ll be"
+   },
+   {
+    "who": "bob",
+    "starts": "i will die"
+   }
+  ],
+  "words": {
+   "25": 1,
+   "35": 1,
+   "a": 4,
+   "aaah": 1,
+   "all": 1,
+   "and": 4,
+   "are": 1,
+   "asked": 1,
+   "back": 1,
+   "be": 1,
+   "because": 1,
+   "blowup": 1,
+   "bob": 1,
+   "brought": 1,
+   "but": 1,
+   "catastrophic": 1,
+   "changing": 1,
+   "chelsea": 2,
+   "coming": 1,
+   "dance": 1,
+   "dancing": 1,
+   "date": 1,
+   "didnt": 2,
+   "die": 1,
+   "doing": 1,
+   "doll": 1,
+   "even": 1,
+   "fight": 1,
+   "floor": 1,
+   "for": 1,
+   "from": 2,
+   "future": 1,
+   "girlfriend": 1,
+   "go": 1,
+   "god": 1,
+   "have": 1,
+   "here": 3,
+   "hill": 1,
+   "how": 1,
+   "i": 1,
+   "im": 3,
+   "in": 2,
+   "invent": 1,
+   "it": 3,
+   "jokingly": 1,
+   "kill": 1,
+   "know": 1,
+   "later": 1,
+   "machine": 2,
+   "making": 1,
+   "me": 1,
+   "mom": 1,
+   "next": 1,
+   "no": 4,
+   "nuclear": 1,
+   "of": 1,
+   "off": 1,
+   "oh": 1,
+   "on": 2,
+   "prepared": 1,
+   "prom": 1,
+   "puked": 1,
+   "remember": 1,
+   "results": 1,
+   "right": 2,
+   "she": 2,
+   "sixteen": 1,
+   "so": 1,
+   "stop": 1,
+   "ten": 1,
+   "that": 1,
+   "the": 5,
+   "then": 1,
+   "there": 3,
+   "this": 2,
+   "time": 3,
+   "timeline": 1,
+   "to": 7,
+   "totally": 1,
+   "travelers": 1,
+   "use": 1,
+   "war": 1,
+   "warn": 1,
+   "was": 3,
+   "way": 1,
+   "well": 1,
+   "were": 2,
+   "werent": 1,
+   "when": 1,
+   "who": 1,
+   "why": 1,
+   "will": 1,
+   "with": 1,
+   "worth": 1,
+   "yeah": 1,
+   "years": 3,
+   "you": 12,
+   "your": 3,
+   "youre": 1,
+   "zap": 1
+  }
+ },
+ "ratio": {
+  "people": {
+   "red": "\\bred|auburn|orange",
+   "dark": "dark|black|glasses"
+  },
+  "lines": [
+   {
+    "who": "red",
+    "starts": "at what age"
+   },
+   {
+    "who": "dark",
+    "starts": "36"
+   },
+   {
+    "who": "red",
+    "starts": "that s not an"
+   },
+   {
+    "who": "dark",
+    "starts": "exactly"
+   },
+   {
+    "who": "dark",
+    "starts": "good memories"
+   },
+   {
+    "who": "dark",
+    "starts": "if i live"
+   },
+   {
+    "who": "red",
+    "starts": "you spent"
+   },
+   {
+    "who": "dark",
+    "starts": "ahh we were"
+   }
+  ],
+  "words": {
+   "36": 1,
+   "a": 3,
+   "about": 1,
+   "advance": 1,
+   "age": 2,
+   "ahh": 1,
+   "always": 1,
+   "amount": 1,
+   "an": 1,
+   "are": 1,
+   "as": 1,
+   "at": 1,
+   "back": 1,
+   "be": 2,
+   "best": 1,
+   "but": 1,
+   "carefree": 1,
+   "certain": 1,
+   "constructed": 1,
+   "day": 1,
+   "distance": 1,
+   "distress": 1,
+   "enough": 1,
+   "everything": 1,
+   "exactly": 1,
+   "financial": 1,
+   "good": 1,
+   "had": 1,
+   "half": 1,
+   "happiest": 1,
+   "i": 2,
+   "if": 2,
+   "imagine": 1,
+   "in": 3,
+   "it": 1,
+   "knew": 1,
+   "life": 2,
+   "live": 1,
+   "long": 1,
+   "me": 1,
+   "memories": 1,
+   "morning": 1,
+   "my": 2,
+   "not": 1,
+   "of": 2,
+   "okay": 1,
+   "poor": 1,
+   "previous": 1,
+   "ratio": 1,
+   "retroactively": 1,
+   "spent": 1,
+   "takes": 1,
+   "telling": 1,
+   "thats": 2,
+   "the": 1,
+   "then": 1,
+   "things": 1,
+   "this": 1,
+   "time": 1,
+   "to": 1,
+   "today": 1,
+   "was": 1,
+   "we": 2,
+   "were": 2,
+   "what": 1,
+   "will": 1,
+   "would": 1,
+   "you": 2,
+   "your": 1
+  }
+ },
+ "past-2": {
+  "people": {
+   "beard": "beard|bald",
+   "red": "\\bred|orange|ginger|suit"
+  },
+  "lines": [
+   {
+    "who": "beard",
+    "starts": "you ever feel"
+   },
+   {
+    "who": "red",
+    "starts": "all the time"
+   },
+   {
+    "who": "red",
+    "starts": "sometimes women"
+   },
+   {
+    "who": "beard",
+    "starts": "i meant like"
+   },
+   {
+    "who": "red",
+    "starts": "sometimes i go"
+   }
+  ],
+  "words": {
+   "a": 1,
+   "all": 1,
+   "an": 1,
+   "and": 3,
+   "audience": 1,
+   "born": 1,
+   "burn": 1,
+   "but": 2,
+   "cats": 1,
+   "depot": 2,
+   "drawing": 1,
+   "drowning": 1,
+   "era": 1,
+   "ever": 1,
+   "fancy": 1,
+   "feel": 2,
+   "get": 2,
+   "go": 1,
+   "her": 1,
+   "home": 2,
+   "horses": 1,
+   "i": 5,
+   "in": 2,
+   "instead": 2,
+   "kicked": 2,
+   "like": 2,
+   "make": 1,
+   "man": 1,
+   "me": 1,
+   "meant": 1,
+   "of": 5,
+   "out": 2,
+   "outfits": 1,
+   "people": 1,
+   "public": 1,
+   "sack": 1,
+   "shout": 1,
+   "sometimes": 2,
+   "stuff": 1,
+   "stupid": 1,
+   "the": 2,
+   "time": 1,
+   "to": 1,
+   "were": 1,
+   "witch": 1,
+   "women": 1,
+   "wrong": 1,
+   "you": 2
+  }
+ },
+ "cryogenic-2": {
+  "people": {
+   "patient": "patient|\\b(man|husband|male)\\b",
+   "wife": "wife|woman|doctor|female"
+  },
+  "lines": [
+   {
+    "who": "patient",
+    "starts": "if my heart"
+   },
+   {
+    "who": "patient",
+    "starts": "what no"
+   },
+   {
+    "who": "patient",
+    "starts": "i want my fro"
+   },
+   {
+    "who": "wife",
+    "starts": "doctor he s"
+   },
+   {
+    "who": "patient",
+    "starts": "i m gonna see"
+   }
+  ],
+  "words": {
+   "after": 1,
+   "again": 1,
+   "an": 1,
+   "angry": 1,
+   "be": 1,
+   "can": 1,
+   "case": 1,
+   "cryogenically": 1,
+   "dating": 1,
+   "doctor": 1,
+   "during": 1,
+   "face": 1,
+   "fails": 1,
+   "for": 1,
+   "freezer": 1,
+   "frozen": 3,
+   "gas": 1,
+   "gone": 1,
+   "gonna": 1,
+   "head": 2,
+   "heart": 1,
+   "hes": 1,
+   "hold": 1,
+   "i": 3,
+   "if": 2,
+   "im": 2,
+   "improves": 1,
+   "in": 2,
+   "just": 1,
+   "my": 3,
+   "no": 1,
+   "ready": 1,
+   "see": 1,
+   "start": 1,
+   "stored": 1,
+   "surgery": 1,
+   "technology": 1,
+   "the": 2,
+   "to": 1,
+   "until": 1,
+   "want": 2,
+   "what": 1,
+   "you": 1
+  }
+ },
+ "theodicy-3": {
+  "people": {
+   "satan": "satan|devil|voice",
+   "man": "\\b(man|guy|male|person)\\b"
+  },
+  "lines": [
+   {
+    "who": "man",
+    "starts": "dear god"
+   },
+   {
+    "who": "satan",
+    "starts": "god is dead"
+   },
+   {
+    "who": "man",
+    "starts": "so bad"
+   },
+   {
+    "who": "satan",
+    "starts": "because satan"
+   },
+   {
+    "who": "satan",
+    "starts": "are you crying"
+   },
+   {
+    "who": "man",
+    "starts": "my whole life"
+   },
+   {
+    "who": "man",
+    "starts": "thank you"
+   },
+   {
+    "who": "satan",
+    "starts": "stop it"
+   }
+  ],
+  "words": {
+   "all": 1,
+   "are": 1,
+   "bad": 4,
+   "because": 2,
+   "boss": 1,
+   "crying": 1,
+   "dead": 1,
+   "dear": 1,
+   "do": 1,
+   "god": 2,
+   "good": 2,
+   "happen": 2,
+   "i": 1,
+   "im": 1,
+   "is": 3,
+   "it": 1,
+   "joy": 1,
+   "life": 2,
+   "makes": 1,
+   "my": 1,
+   "now": 1,
+   "of": 1,
+   "over": 1,
+   "people": 2,
+   "rule": 1,
+   "satan": 2,
+   "satans": 1,
+   "sense": 1,
+   "so": 2,
+   "stop": 1,
+   "tears": 1,
+   "thank": 2,
+   "the": 2,
+   "things": 2,
+   "to": 2,
+   "war": 1,
+   "whole": 1,
+   "why": 1,
+   "you": 3,
+   "your": 1
+  }
+ },
+ "the-fundamental-equation": {
+  "people": {
+   "old": "beard|\\b(old|older|elderly|gray|grey)\\b|professor",
+   "young": "young|teal|green|dad|father|\\bman\\b|parent|black"
+  },
+  "lines": [
+   {
+    "who": "young",
+    "starts": "it s tough"
+   },
+   {
+    "who": "old",
+    "starts": "let me show"
+   },
+   {
+    "who": "young",
+    "starts": "dear god"
+   },
+   {
+    "who": "old",
+    "starts": "precisely"
+   },
+   {
+    "who": "old",
+    "starts": "from a labor"
+   },
+   {
+    "who": "young",
+    "starts": "what have i"
+   },
+   {
+    "who": "old",
+    "starts": "i should prob"
+   }
+  ],
+  "words": {
+   "a": 3,
+   "and": 1,
+   "at": 3,
+   "axis": 1,
+   "between": 1,
+   "breaking": 1,
+   "can": 1,
+   "constant": 1,
+   "dear": 1,
+   "difference": 1,
+   "done": 1,
+   "fixing": 1,
+   "for": 2,
+   "forward": 1,
+   "from": 1,
+   "function": 1,
+   "fundamental": 1,
+   "god": 1,
+   "happen": 1,
+   "have": 1,
+   "having": 1,
+   "help": 1,
+   "home": 1,
+   "i": 2,
+   "im": 1,
+   "is": 1,
+   "its": 1,
+   "kid": 1,
+   "kids": 1,
+   "labor": 1,
+   "let": 1,
+   "looking": 1,
+   "main": 1,
+   "me": 1,
+   "mention": 1,
+   "million": 1,
+   "negative": 1,
+   "not": 1,
+   "or": 1,
+   "out": 1,
+   "perspective": 1,
+   "precisely": 1,
+   "probably": 1,
+   "remains": 1,
+   "should": 1,
+   "show": 1,
+   "small": 1,
+   "something": 2,
+   "starts": 1,
+   "teen": 1,
+   "ten": 1,
+   "that": 2,
+   "the": 3,
+   "them": 1,
+   "they": 1,
+   "to": 1,
+   "toddler": 1,
+   "tough": 1,
+   "utility": 2,
+   "what": 1,
+   "when": 1,
+   "whens": 1,
+   "whether": 1,
+   "y": 1,
+   "yelling": 1,
+   "you": 1,
+   "youre": 1
+  }
+ },
+ "natural-selection-2": {
+  "people": {
+   "ns": "natural selection|green|creature|monster|plant|leaf",
+   "woman": "woman|girl|lady|female"
+  },
+  "lines": [
+   {
+    "who": "woman",
+    "starts": "hey natural"
+   },
+   {
+    "who": "ns",
+    "starts": "what what are"
+   },
+   {
+    "who": "woman",
+    "starts": "there are left"
+   },
+   {
+    "who": "ns",
+    "starts": "oh god jesus"
+   },
+   {
+    "who": "ns",
+    "starts": "here s what"
+   },
+   {
+    "who": "woman",
+    "starts": "my brain is"
+   },
+   {
+    "who": "ns",
+    "starts": "oh yeah way"
+   },
+   {
+    "who": "woman",
+    "starts": "yeah i guess"
+   },
+   {
+    "who": "ns",
+    "starts": "a ghost nymph"
+   },
+   {
+    "who": "ns",
+    "starts": "what s your"
+   },
+   {
+    "who": "woman",
+    "starts": "okay sorry"
+   }
+  ],
+  "words": {
+   "a": 8,
+   "about": 2,
+   "all": 1,
+   "an": 1,
+   "and": 4,
+   "apparently": 1,
+   "are": 2,
+   "at": 2,
+   "autonomous": 1,
+   "brain": 8,
+   "brought": 1,
+   "cant": 1,
+   "categorize": 1,
+   "common": 1,
+   "complex": 3,
+   "defensive": 1,
+   "defiance": 1,
+   "desperate": 1,
+   "effort": 1,
+   "emotions": 1,
+   "english": 1,
+   "even": 2,
+   "far": 1,
+   "fault": 1,
+   "finding": 1,
+   "for": 4,
+   "get": 1,
+   "ghost": 3,
+   "god": 1,
+   "good": 1,
+   "guess": 1,
+   "happened": 1,
+   "heres": 1,
+   "hey": 1,
+   "how": 2,
+   "i": 4,
+   "imagining": 1,
+   "in": 3,
+   "irritated": 1,
+   "is": 4,
+   "it": 3,
+   "its": 2,
+   "jesus": 1,
+   "know": 1,
+   "lady": 1,
+   "left": 2,
+   "like": 2,
+   "look": 1,
+   "looks": 1,
+   "made": 3,
+   "matter": 1,
+   "mean": 1,
+   "my": 2,
+   "natural": 2,
+   "neat": 1,
+   "nymph": 2,
+   "of": 3,
+   "oh": 2,
+   "okay": 1,
+   "or": 1,
+   "patterns": 1,
+   "people": 2,
+   "perhaps": 1,
+   "person": 1,
+   "pretending": 1,
+   "problem": 1,
+   "process": 2,
+   "reason": 1,
+   "right": 2,
+   "selection": 1,
+   "sense": 1,
+   "simplified": 1,
+   "something": 2,
+   "sorry": 1,
+   "sort": 2,
+   "speaks": 1,
+   "starting": 1,
+   "talking": 1,
+   "that": 3,
+   "the": 2,
+   "there": 1,
+   "thing": 2,
+   "to": 5,
+   "too": 3,
+   "tried": 1,
+   "understand": 2,
+   "up": 1,
+   "vaguely": 1,
+   "way": 2,
+   "what": 4,
+   "whats": 2,
+   "with": 2,
+   "yeah": 2,
+   "you": 8,
+   "your": 3,
+   "youre": 3,
+   "youve": 2
+  }
+ },
+ "2014-10-16": {
+  "people": {
+   "woman": "woman|girl|female",
+   "super": "superman",
+   "krypt": "krypton|alien|beard|leader|envoy|visitor"
+  },
+  "lines": [
+   {
+    "who": "krypt",
+    "starts": "earthlings"
+   },
+   {
+    "who": "woman",
+    "starts": "for what"
+   },
+   {
+    "who": "krypt",
+    "starts": "we come from"
+   },
+   {
+    "who": "woman",
+    "starts": "wait what"
+   },
+   {
+    "who": "krypt",
+    "starts": "i suppose"
+   },
+   {
+    "who": "woman",
+    "starts": "nah he"
+   },
+   {
+    "who": "krypt",
+    "starts": "super villains"
+   },
+   {
+    "who": "woman",
+    "starts": "yeah like"
+   },
+   {
+    "who": "krypt",
+    "starts": "i on every"
+   },
+   {
+    "who": "krypt",
+    "starts": "this planet"
+   },
+   {
+    "who": "krypt",
+    "starts": "it ll be okay"
+   },
+   {
+    "who": "super",
+    "starts": "they re every"
+   }
+  ],
+  "words": {
+   "a": 2,
+   "ago": 1,
+   "ahahahahaha": 1,
+   "alien": 1,
+   "all": 1,
+   "and": 1,
+   "apologize": 1,
+   "babies": 1,
+   "be": 1,
+   "been": 1,
+   "blow": 1,
+   "call": 1,
+   "cities": 1,
+   "civilizations": 1,
+   "come": 3,
+   "coming": 1,
+   "competing": 1,
+   "damage": 1,
+   "decades": 1,
+   "destroy": 1,
+   "domination": 1,
+   "due": 1,
+   "earthlings": 1,
+   "error": 1,
+   "every": 1,
+   "everywhere": 2,
+   "evil": 2,
+   "fighting": 1,
+   "for": 3,
+   "from": 1,
+   "full": 1,
+   "good": 1,
+   "guy": 1,
+   "hands": 1,
+   "has": 1,
+   "have": 2,
+   "he": 2,
+   "hes": 2,
+   "himself": 1,
+   "his": 2,
+   "hold": 1,
+   "home": 1,
+   "hostage": 1,
+   "i": 2,
+   "into": 1,
+   "is": 1,
+   "itll": 1,
+   "just": 1,
+   "kill": 1,
+   "krypton": 1,
+   "kryptonian": 1,
+   "like": 1,
+   "long": 1,
+   "mad": 1,
+   "mean": 1,
+   "moon": 1,
+   "nah": 1,
+   "now": 2,
+   "of": 2,
+   "oh": 1,
+   "okay": 1,
+   "on": 2,
+   "or": 3,
+   "orphans": 1,
+   "other": 1,
+   "our": 1,
+   "over": 1,
+   "people": 1,
+   "planet": 3,
+   "power": 1,
+   "powerful": 1,
+   "probably": 1,
+   "quantity": 1,
+   "realized": 1,
+   "really": 1,
+   "repair": 1,
+   "sent": 1,
+   "sheer": 1,
+   "sociopaths": 1,
+   "space": 1,
+   "spared": 1,
+   "spends": 1,
+   "start": 1,
+   "super": 3,
+   "superman": 3,
+   "supervillains": 1,
+   "suppose": 1,
+   "take": 1,
+   "takes": 1,
+   "that": 1,
+   "the": 5,
+   "theyre": 1,
+   "this": 1,
+   "time": 1,
+   "to": 5,
+   "trying": 1,
+   "tyrant": 1,
+   "up": 1,
+   "villains": 1,
+   "wait": 1,
+   "wars": 1,
+   "was": 1,
+   "ways": 1,
+   "we": 4,
+   "what": 2,
+   "whole": 1,
+   "would": 1,
+   "yeah": 1,
+   "you": 1,
+   "youre": 1
+  }
+ },
+ "2013-10-12": {
+  "people": {
+   "girl": "girl|daughter|child|kid|sally",
+   "dad": "\\b(dad|father|man)\\b"
+  },
+  "lines": [
+   {
+    "who": "girl",
+    "starts": "dad there s"
+   },
+   {
+    "who": "dad",
+    "starts": "oh sweetie"
+   },
+   {
+    "who": "girl",
+    "starts": "the ancient"
+   },
+   {
+    "who": "girl",
+    "starts": "i live in"
+   },
+   {
+    "who": "dad",
+    "starts": "right this"
+   },
+   {
+    "who": "girl",
+    "starts": "what s roar"
+   },
+   {
+    "who": "dad",
+    "starts": "nobody"
+   },
+   {
+    "who": "girl",
+    "starts": "that s terr"
+   },
+   {
+    "who": "dad",
+    "starts": "g night"
+   }
+  ],
+  "words": {
+   "a": 3,
+   "ancient": 1,
+   "and": 3,
+   "are": 2,
+   "astronomers": 1,
+   "banshee": 1,
+   "bed": 1,
+   "believed": 2,
+   "call": 1,
+   "celts": 1,
+   "dad": 1,
+   "dead": 1,
+   "diffraction": 1,
+   "dreams": 1,
+   "earth": 1,
+   "everlit": 1,
+   "eyes": 1,
+   "firings": 1,
+   "from": 1,
+   "gnight": 1,
+   "growing": 1,
+   "had": 1,
+   "hands": 1,
+   "his": 1,
+   "hitting": 1,
+   "human": 1,
+   "i": 1,
+   "in": 1,
+   "is": 2,
+   "it": 1,
+   "japanese": 1,
+   "knowledge": 1,
+   "knows": 1,
+   "live": 1,
+   "medieval": 1,
+   "monster": 1,
+   "my": 1,
+   "mysterious": 1,
+   "neuron": 1,
+   "night": 1,
+   "no": 1,
+   "nobody": 1,
+   "nothing": 1,
+   "of": 1,
+   "oh": 1,
+   "patterns": 1,
+   "penumbrae": 1,
+   "powerful": 1,
+   "radio": 1,
+   "rainbow": 1,
+   "right": 1,
+   "roar": 1,
+   "roaring": 1,
+   "second": 1,
+   "seems": 1,
+   "signal": 1,
+   "space": 1,
+   "sweetie": 2,
+   "tenome": 1,
+   "terrifying": 1,
+   "thats": 2,
+   "the": 7,
+   "there": 2,
+   "theres": 1,
+   "this": 1,
+   "under": 1,
+   "wailing": 1,
+   "wait": 1,
+   "walked": 1,
+   "was": 1,
+   "what": 1,
+   "whats": 1,
+   "where": 2,
+   "wind": 1,
+   "world": 1
+  }
+ }
+}

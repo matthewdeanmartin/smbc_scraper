@@ -8,8 +8,7 @@ repo.
 - <https://www.smbc-comics.com>
 
 This is the canonical source for comic pages, main images, votey panels, page
-titles, and hover text. The `smbc`, `smbc-all`, `smbc-update`, and
-`smbc-images` workflows all revolve around the official site.
+titles, and hover text. The `sync` command mirrors it.
 
 ## SMBC Wiki
 

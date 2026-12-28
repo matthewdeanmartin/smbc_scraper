@@ -209,3 +209,5 @@ data
 /out/
 .idea
 SOURCE.md
+# Raw model answers from benchmark runs
+bench/out/

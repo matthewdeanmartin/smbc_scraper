@@ -1,18 +1,12 @@
 {% extends "base.html" %}
-
-{% block title %}Archive - SMBC for the Blind{% endblock %}
-
+{% block title %}Archive of SMBC comic transcripts by year{% endblock %}
+{% block description %}Transcripts of all {{ "{:,}".format(total) }} Saturday Morning Breakfast Cereal comics, by year from {{ years[-1].year }} to {{ years[0].year }}.{% endblock %}
 {% block content %}
-<h1>Comic Archive</h1>
-<p>List of all comics in reverse chronological order.</p>
-
-<nav aria-label="Archive list">
-    <ul>
-        {% for comic in comics %}
-        <li>
-            <a href="/comics/{{ comic.slug }}.html">{{ comic.date }}: {{ comic.slug }}</a>
-        </li>
-        {% endfor %}
-    </ul>
-</nav>
+<h1>Archive</h1>
+<p class="lead">All {{ "{:,}".format(total) }} comics, by year.</p>
+<ul class="tiles">
+    {% for year in years %}
+    <li><a class="tile" href="{{ year.path }}">{{ year.year }} <small>{{ year.comics|length }} comics</small></a></li>
+    {% endfor %}
+</ul>
 {% endblock %}

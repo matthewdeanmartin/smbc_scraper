@@ -13,27 +13,17 @@ Clone the repo and run `uv sync`. This is a repo-first tool, not a PyPI package.
 
 The CLI entrypoint is `uv run smbc-scrape`.
 
-Common workflows:
-
-- Scrape a fixed ID range:
-  `uv run smbc-scrape smbc --start-id 1 --end-id 7500`
-- Scrape the full archive and download all images:
-  `uv run smbc-scrape smbc-all`
-- Incrementally fetch only new comics:
-  `uv run smbc-scrape smbc-update`
-- Backfill missing images from `out\smbc_ground_truth.csv`:
-  `uv run smbc-scrape smbc-images --output-dir out --data-dir data`
-- OCR saved comic images with OpenRouter:
-  `uv run smbc-scrape ocr --data-dir data --output-dir out`
-- Build website-safe comic scripts from vision variants:
-  `uv run smbc-scrape ocr-stageplay --variants-csv out\smbc_vision_variants.csv`
-
-Use `--max-rate` to stay polite with the site.
+- Fetch every comic, bonus panel and page not on disk yet:
+  `uv run smbc-scrape sync`
+- Turn the images into scripts, descriptions and joke explanations:
+  `uv run smbc-scrape transcribe --max-cost 5`
+- Build and browse the accessible site: `make web-serve`
 
 See the docs for the full workflow:
 
 - [`docs/installation.md`](docs/installation.md)
 - [`docs/usage.md`](docs/usage.md)
+- [`docs/transcription.md`](docs/transcription.md)
 - [`docs/data-layout.md`](docs/data-layout.md)
 - [`docs/contributing.md`](docs/contributing.md)
 - [`docs/PRIOR_ART.md`](docs/PRIOR_ART.md)

@@ -1,36 +1,26 @@
 {% extends "base.html" %}
-
-{% block title %}About - SMBC for the Blind{% endblock %}
-
+{% block title %}About SMBC for the Blind{% endblock %}
+{% block description %}How SMBC for the Blind turns Saturday Morning Breakfast Cereal comics into text for screen readers, and how to get around the site.{% endblock %}
 {% block content %}
-<article>
-    <h1>About This Project</h1>
-    
-    <section>
-        <p><strong>SMBC for the Blind</strong> is a specialized accessibility project designed to provide a high-efficiency, text-based interface for the comic <em>Saturday Morning Breakfast Cereal</em>.</p>
-        <p>This is an <strong>LLM-assisted transformation</strong> of official SMBC comics. The process of generating transcripts and descriptions was performed by various Large Language Models.</p>
-        <p><strong>Matthew Martin</strong> supervised the LLMs to ensure accuracy and maintain the spirit of the original work.</p>
-    </section>
+<h1>About this site</h1>
+<p class="lead">SMBC for the Blind is a text version of <i>Saturday Morning Breakfast Cereal</i>, the comic by Zach Weinersmith.</p>
 
-    <section>
-        <h2>Copyright & Credits</h2>
-        <p><strong>SMBC and all comics are All Rights Reserved to Zach Weinersmith.</strong></p>
-        <p>Please visit the official website to view the comics in their original format: 
-           <a href="https://www.smbc-comics.com">https://www.smbc-comics.com</a>.
-        </p>
-        <p>If you enjoy these comics, please consider supporting the artist on Patreon:
-           <a href="https://www.patreon.com/ZachWeinersmith">https://www.patreon.com/ZachWeinersmith</a>.
-        </p>
-    </section>
+<h2>What’s on a comic’s page</h2>
+<ul>
+    <li><b>Script:</b> who says what, with a stage direction where the joke needs one.</li>
+    <li><b>Bonus panel:</b> the extra picture behind the red button on the original site.</li>
+    <li><b>Hover text:</b> the comment that appears when a mouse rests on the comic.</li>
+    <li><b>What it looks like:</b> a description of the pictures.</li>
+    <li><b>Why it’s funny:</b> for when you’ve read it and still don’t get it.</li>
+</ul>
 
-    <section>
-        <h2>Accessibility Features</h2>
-        <ul>
-            <li>High-contrast dark mode.</li>
-            <li>Smart focus management for rapid Tab/Enter navigation.</li>
-            <li>Semantic HTML5 for screen reader efficiency.</li>
-            <li>No conflicting access keys.</li>
-        </ul>
-    </section>
-</article>
+<h2>Getting around</h2>
+<p>Each part of a comic is a level 2 heading, so your screen reader’s heading key moves between them. Links to more comics come right after the hover text, before the description and explanation, so you can go on without hearing those.</p>
+<p>Only search needs JavaScript. Colors follow your device’s light or dark setting.</p>
+
+<h2>How it was made</h2>
+<p>AI models wrote every script, description and explanation from the comic images. Matthew Martin runs the project. Almost no page has been checked by a person, so expect some mistakes, such as a line given to the wrong character. Each page has a link to report one.</p>
+
+<h2>Credit</h2>
+<p>SMBC and all its comics are copyright Zach Weinersmith, all rights reserved. Read the originals at <a href="https://www.smbc-comics.com/">smbc-comics.com</a>, and please consider <a href="https://www.patreon.com/ZachWeinersmith">supporting them on Patreon</a>.</p>
 {% endblock %}

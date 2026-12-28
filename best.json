@@ -1,0 +1,17 @@
+{
+  "about": "Which run to trust for each comic. A comic comes from the last run listed here that has it.",
+  "runs": [
+    {
+      "run": "2026-12-baseline",
+      "why": "Muse Ember 1.1, high. Every comic. Best value in docs/comics_bench.md."
+    },
+    {
+      "run": "2026-12-sample-terra-low",
+      "why": "GPT-6.1 Terra, low. 1,000 random comics. Fewer speaker mistakes and clearer writing."
+    },
+    {
+      "run": "2026-12-repair-terra-low",
+      "why": "GPT-6.1 Terra, low. Comics where GLM 5.3 Flash disagreed with the baseline."
+    }
+  ]
+}
