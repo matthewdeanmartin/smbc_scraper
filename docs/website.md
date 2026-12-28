@@ -39,9 +39,23 @@ page. It has not been tried with a real screen reader yet.
 
 ## Publishing
 
-The deploy workflow only runs by hand. Before the first run:
+Get the author's permission before publishing the transcripts or the site. Set
+the repository's Pages source to GitHub Actions, then run **Deploy Blind SMBC Site
+to GH Pages** manually from the Actions tab.
 
-1. Get the author's permission.
-2. Turn on GitHub Pages for the repository.
-3. Give the workflow the data. It needs `smbc_ground_truth.csv` and the runs in
-   `best.json`, and `out/` is not in git.
+The workflow unpacks `blind_smbc/site-data.zip` into the runner's empty `out/`.
+The archive contains `smbc_ground_truth.csv` and the accepted transcripts for each
+run in `best.json`. It excludes comic images, raw responses and billing details.
+Only the generated `blind_smbc/dist/` goes to Pages.
+
+To reproduce the Pages build locally without overwriting your own runs, use a
+separate directory for the bundled data.
+
+```bash
+uv run python -m zipfile -e blind_smbc/site-data.zip .cache/pages
+uv run python blind_smbc/generator.py --data .cache/pages
+```
+
+After updating the comic index, transcripts or ranked runs, refresh the archive
+from your local `out/` with `uv run python blind_smbc/package_data.py`. Include the
+updated archive with the changes. Keep your original runs for research and backups.

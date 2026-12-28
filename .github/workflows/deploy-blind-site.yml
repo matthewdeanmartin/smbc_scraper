@@ -1,7 +1,6 @@
 name: Deploy Blind SMBC Site to GH Pages
 
-# Manual only: publishing needs the author's permission first, and the transcripts
-# have to be committed somewhere this job can read them.
+# Manual only: publishing needs the author's permission first.
 on:
   workflow_dispatch:
 
@@ -17,8 +16,6 @@ jobs:
         with:
           persist-credentials: false
 
-
-
       - name: Install uv
         uses: astral-sh/setup-uv@v10.4.2
 
@@ -26,10 +23,13 @@ jobs:
         run: uv python install
 
       - name: Install dependencies
-        run: uv sync
+        run: uv sync --locked --no-dev
+
+      - name: Unpack comic index and transcripts
+        run: uv run --no-sync python -m zipfile -e blind_smbc/site-data.zip out
 
       - name: Generate site
-        run: uv run python blind_smbc/generator.py --data out
+        run: uv run --no-sync python blind_smbc/generator.py --data out
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5.0.1
